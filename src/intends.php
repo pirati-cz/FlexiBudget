@@ -1,22 +1,25 @@
 <?php
+
+declare(strict_types=1);
+
 /**
- * FlexiBudget - Intends listing.
+ * This file is part of the FlexiBudget package
  *
- * @author     Vítězslav Dvořák <vitex@arachne.cz>
- * @copyright  2016 Vitex Software
+ * https://github.com/pirati-cz/FlexiBudget
+ *
+ * (c) Vítězslav Dvořák <http://vitexsoftware.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
  */
 
 namespace FlexiBudget;
 
-require_once 'includes/Init.php';
+require_once __DIR__.'/init.php';
 
 $oPage->onlyForLogged();
+$oPage->addToHeader(new Ui\PageTop(_('Intend listing')));
+$oPage->container->addItem(new Ui\RecordListing(new Intend()));
 
-$oPage->addItem(new ui\PageTop(_('Intends')));
-
-$oPage->addItem(new \Ease\TWB\Container(new ui\DataGrid(_('Intends'),
-    new Intend())));
-
-$oPage->addItem(new ui\PageBottom());
-
+$oPage->addToFooter(new Ui\PageBottom());
 $oPage->draw();

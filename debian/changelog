@@ -1,3 +1,13 @@
+flexibudget (1.0.0) unstable; urgency=medium
+
+  * Ported to Ease Core, EaseFluentPDO, EaseTWB5 and the AbraFlexi library.
+  * OpenID login replaced by local accounts with passwords.
+  * Configuration moved to /etc/flexibudget/.env.
+  * Packaging rewritten: static autoloader, dbconfig-common backends for
+    SQLite and MySQL, no composer at install time.
+
+ -- Vítězslav Dvořák <info@vitexsoftware.cz>  Mon, 21 Dec 2026 15:44:31 +0100
+
 flexibudget (0.0-12) UNRELEASED; urgency=medium
 
   * Initial release.

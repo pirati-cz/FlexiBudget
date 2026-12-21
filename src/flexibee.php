@@ -1,43 +1,56 @@
 <?php
+
+declare(strict_types=1);
+
 /**
- * FlexiBudget - FlexiBee instance editor.
+ * This file is part of the FlexiBudget package
  *
- * @author     Vítězslav Dvořák <vitex@arachne.cz>
- * @copyright  2015 Vitex Software
+ * https://github.com/pirati-cz/FlexiBudget
+ *
+ * (c) Vítězslav Dvořák <http://vitexsoftware.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
  */
 
 namespace FlexiBudget;
 
-require_once 'includes/Init.php';
+require_once __DIR__.'/init.php';
 
-$oPage->onlyForLogged();
+$oPage->onlyForAdmin();
+$flexiBees = new FlexiBees(Ui\WebPage::getRequestValue('id', 'int') ?: null);
 
-$oPage->addItem(new ui\PageTop(_('FlexiBee instance')));
+if (Ui\WebPage::isPosted()) {
+    if (isset($_POST['delete'])) {
+        $flexiBees->delete();
+        $oPage->redirect('flexibee.php');
 
-$flexiBees = new FlexiBees($oPage->getRequestValue('id', 'int'));
-$instanceName = $flexiBees->getRecordName();
+        exit;
+    }
 
-if ($oPage->isPosted()) {
-    $flexiBees->takeData($_POST);
-    if (is_null($flexiBees->saveToSQL())) {
-        $flexiBees->addStatusMessage(_('Error saving FlexiBee instance'),
-            'error');
-    } else {
-        $flexiBees->addStatusMessage(_('FlexiBee instance Saved'), 'success');
+    $flexiBees->takeForm($_POST);
+
+    if ($flexiBees->save()) {
+        $oPage->redirect('flexibee.php?id='.$flexiBees->getId());
+
+        exit;
     }
 }
 
-if (strlen($instanceName)) {
-    $instanceLink = new \Ease\Html\ATag($flexiBees->getLink(),
-        $flexiBees->getLink());
-} else {
-    $instanceName = _('New FlexiBee instance');
-    $instanceLink = null;
+$oPage->addToHeader(new Ui\PageTop(_('AbraFlexi server')));
+$oPage->container->addItem(new Ui\RecordForm($flexiBees));
+
+if ($flexiBees->getId()) {
+    $oPage->container->addItem(new Ui\DeleteButton($flexiBees->getId()));
 }
 
-$oPage->container->addItem(new \Ease\TWB\Panel($instanceName, 'info',
-    new ui\RegisterFlexiBeeForm($flexiBees), $instanceLink));
+$list = new \Ease\Html\UlTag(null, ['class' => 'mt-4']);
 
-$oPage->addItem(new ui\PageBottom());
+foreach ($flexiBees->getListing() as $server) {
+    $list->addItemSmart(new \Ease\Html\ATag('flexibee.php?id='.(int) $server['id'], htmlspecialchars($server['name'].' ('.$server['url'].')')));
+}
 
+$oPage->container->addItem($list);
+
+$oPage->addToFooter(new Ui\PageBottom());
 $oPage->draw();

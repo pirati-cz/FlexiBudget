@@ -1,22 +1,25 @@
 <?php
+
+declare(strict_types=1);
+
 /**
- * FlexiBudget - Budgets listing.
+ * This file is part of the FlexiBudget package
  *
- * @author     Vítězslav Dvořák <vitex@arachne.cz>
- * @copyright  2016 Vitex Software
+ * https://github.com/pirati-cz/FlexiBudget
+ *
+ * (c) Vítězslav Dvořák <http://vitexsoftware.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
  */
 
 namespace FlexiBudget;
 
-require_once 'includes/Init.php';
+require_once __DIR__.'/init.php';
 
 $oPage->onlyForLogged();
+$oPage->addToHeader(new Ui\PageTop(_('Budget listing')));
+$oPage->container->addItem(new Ui\RecordListing(new Budget()));
 
-$oPage->addItem(new ui\PageTop(_('Budgets')));
-
-$oPage->addItem(new \Ease\TWB\Container(new ui\DataGrid(_('Budgets'),
-    new Budget())));
-
-$oPage->addItem(new ui\PageBottom());
-
+$oPage->addToFooter(new Ui\PageBottom());
 $oPage->draw();

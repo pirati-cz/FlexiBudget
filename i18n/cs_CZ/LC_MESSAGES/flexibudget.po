@@ -1,7 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: FlexiBudget\n"
-"POT-Creation-Date: 2016-12-28 05:27+0100\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 15:47+0100\n"
 "PO-Revision-Date: 2016-12-28 05:27+0100\n"
 "Last-Translator: Vítězslav Dvořák <vitezslav.dvorak@adminit.cz>\n"
 "Language-Team: VitexSoftware <info@vitexsoftware.cz>\n"
@@ -16,774 +17,418 @@ msgstr ""
 "X-Poedit-SearchPath-0: ../src\n"
 "X-Poedit-SearchPathExcluded-0: ../vendor\n"
 
-#: ../src/about.php:15
-msgid "About application"
-msgstr "O Aplikaci"
-
-#: ../src/about.php:17
-msgid "Used Libraries"
-msgstr "Použité knihovny"
-
-#: ../src/budget.php:31
-msgid "Budget was not saved"
-msgstr "Rozpočet nebyl uložen"
-
-#: ../src/budget.php:33
-msgid "Budget was saved"
-msgstr "Rozpočet byl uložen"
-
-#: ../src/budget.php:40 ../src/budget.php:67 ../src/classes/ui/MainMenu.php:66
-#: ../src/index.php:21 ../src/login.php:58
-msgid "Budget"
-msgstr "Rozpočet"
-
-#: ../src/budget.php:50 ../src/intend.php:50 ../src/user.php:38
-msgid "Really delete ?"
-msgstr "Opravdu smazat ?"
-
-#: ../src/budget.php:53 ../src/classes/ui/TWBSwitch.php:36
-#: ../src/classes/ui/VoteOptions.php:30 ../src/classes/ui/VotingShow.php:28
-#: ../src/intend.php:53 ../src/user.php:41
-msgid "No"
-msgstr "Ne"
-
-#: ../src/budget.php:55 ../src/classes/ui/TWBSwitch.php:33
-#: ../src/classes/ui/VoteOptions.php:29 ../src/classes/ui/VotingShow.php:27
-#: ../src/intend.php:55 ../src/user.php:43
-msgid "Yes"
-msgstr "Ano"
-
-#: ../src/budgets.php:15 ../src/budgets.php:17
-msgid "Budgets"
-msgstr "Rozpočty"
-
-#: ../src/changepassword.php:52
-msgid "User password change"
-msgstr "Změna uživatelského jména"
-
-#: ../src/changepassword.php:60
-msgid "Password was changed"
-msgstr "Heslo bylo změněno"
-
-#: ../src/changepassword.php:63
-msgid "Changed monitoring password"
-msgstr ""
-
-#: ../src/changepassword.php:64
-#, php-format
-msgid "Dear user %s, your monitoring password was changed to"
-msgstr ""
-
-#: ../src/changepassword.php:66 ../src/classes/ui/BootstrapMenu.php:51
-#: ../src/createaccount.php:148 ../src/login.php:66
-#: ../src/passwordrecovery.php:48
-msgid "Password"
-msgstr "Heslo"
-
-#: ../src/changepassword.php:73
-msgid "Current password"
-msgstr "Stávající heslo"
-
-#: ../src/changepassword.php:77
-msgid "New Password"
-msgstr ""
-
-#: ../src/changepassword.php:81
-msgid "Password confirm"
-msgstr "Potvrzení hesla"
-
-#: ../src/changepassword.php:85
-msgid "Change password"
-msgstr ""
-
-#: ../src/changepassword.php:89 ../src/classes/ui/BootstrapMenu.php:70
-msgid "Password change"
-msgstr ""
-
-#: ../src/chooseinvoice.php:15
-msgid "Invoice Chooser"
-msgstr ""
-
-#: ../src/classes/Budget.php:60 ../src/classes/Intend.php:54
-msgid "Name"
-msgstr "Jméno"
-
-#: ../src/classes/Budget.php:61
-msgid "Year"
-msgstr "Rok"
-
-#: ../src/classes/Budget.php:62 ../src/classes/Intend.php:57
-msgid "Goodman"
-msgstr "Hospodář"
-
-#: ../src/classes/Budget.php:63 ../src/classes/Intend.php:58
-msgid "Creator"
-msgstr "Autor"
-
-#: ../src/classes/Budget.php:66 ../src/classes/Intend.php:56
-msgid "Approval At"
-msgstr ""
-
-#: ../src/classes/DataSource.php:121 ../src/classes/FlexiDataSource.php:137
-msgid "Deleted"
-msgstr ""
-
-#: ../src/classes/DataSource.php:128 ../src/classes/FlexiDataSource.php:144
-msgid "Record was added"
-msgstr ""
-
-#: ../src/classes/DataSource.php:131 ../src/classes/FlexiDataSource.php:147
-msgid "Record was not added"
-msgstr ""
-
-#: ../src/classes/DataSource.php:139 ../src/classes/FlexiDataSource.php:155
-msgid "Record was updated"
-msgstr ""
-
-#: ../src/classes/DataSource.php:142 ../src/classes/FlexiDataSource.php:158
-msgid "Record update failed"
-msgstr ""
-
-#: ../src/classes/Engine.php:139 ../src/classes/Flexplorer.php:127
-#, php-format
-msgid "Unserialization error %s #%s "
-msgstr ""
-
-#: ../src/classes/Engine.php:254
-#, php-format
-msgid "Unknown type of data %s"
-msgstr ""
-
-#: ../src/classes/Engine.php:275
-msgid "Record was deleted"
-msgstr ""
-
-#: ../src/classes/Engine.php:277
-msgid "Record was not deleted"
-msgstr ""
-
-#: ../src/classes/FlexiBees.php:95
-#, php-format
-msgid ""
-"Succesfully obtained organisation identification number #%d from FlexiBee %s"
-msgstr ""
-
-#: ../src/classes/FlexiBees.php:98
-#, php-format
-msgid "Cannot obtain organisation identification number for FlexiBee %s"
-msgstr ""
-
-#: ../src/classes/Flexplorer.php:297
-#, php-format
-msgid "File %s was used"
-msgstr ""
-
-#: ../src/classes/Flexplorer.php:306
-#, php-format
-msgid "URL %s was used"
-msgstr ""
-
-#: ../src/classes/Flexplorer.php:309
-#, php-format
-msgid "Error %s obataing %s"
-msgstr ""
-
-#: ../src/classes/Intend.php:53
-msgid "Limit"
-msgstr ""
-
-#: ../src/classes/Intend.php:55 ../src/classes/ui/InvoiceForm.php:67
-msgid "Description"
-msgstr "Popisek"
-
-#: ../src/classes/Intend.php:60
-msgid "Valid From"
-msgstr ""
-
-#: ../src/classes/Intend.php:61
-msgid "Valit To"
-msgstr ""
-
-#: ../src/classes/Intend.php:62
-#, fuzzy
-msgid "Accept URL"
-msgstr "Pro"
-
-#: ../src/classes/User.php:159
-msgid "Smazat"
-msgstr ""
-
-#: ../src/classes/User.php:161
-msgid "Upravit"
-msgstr ""
-
-#: ../src/classes/VoteSubject.php:108
-msgid "Accepted"
-msgstr "Pro"
-
-#: ../src/classes/VoteSubject.php:109
-msgid "Denied"
-msgstr "Proti"
-
-#: ../src/classes/VoteSubject.php:110
-msgid "Need vote"
-msgstr "Zatím nevoleno"
-
-#: ../src/classes/VoteSubject.php:111 ../src/classes/ui/VoteOptions.php:28
-msgid "Abstain on resolution"
-msgstr "Zdržel/a se"
-
-#: ../src/classes/ui/BootstrapMenu.php:31 ../src/finish_auth.php:114
-#: ../src/index.php:15
-msgid "FlexiBudget"
-msgstr ""
-
-#: ../src/classes/ui/BootstrapMenu.php:39
+#: src/about.php:20 src/FlexiBudget/Ui/MainMenu.php:65
+#: src/FlexiBudget/Ui/MainMenu.php:69
 msgid "About"
-msgstr ""
+msgstr "O aplikaci"
 
-#: ../src/classes/ui/BootstrapMenu.php:47
-msgid "Sign in"
-msgstr ""
-
-#: ../src/classes/ui/BootstrapMenu.php:50
-msgid "login"
-msgstr ""
-
-#: ../src/classes/ui/BootstrapMenu.php:53
-msgid "Remember Me"
-msgstr ""
-
-#: ../src/classes/ui/BootstrapMenu.php:54 ../src/login.php:40
-#: ../src/login.php:55
-msgid "Sign In"
-msgstr ""
-
-#: ../src/classes/ui/BootstrapMenu.php:62 ../src/settings.php:15
-msgid "Settings"
-msgstr "Nastavení"
-
-#: ../src/classes/ui/BootstrapMenu.php:71
-msgid "About FlexiBudget"
-msgstr ""
-
-#: ../src/classes/ui/BootstrapMenu.php:73 ../src/logout.php:20
-msgid "Sign Off"
-msgstr ""
-
-#: ../src/classes/ui/BootstrapMenu.php:88
-msgid "Click to hide messages"
-msgstr ""
-
-#: ../src/classes/ui/BudgetEditor.php:49 ../src/classes/ui/ColumnsForm.php:102
-#: ../src/classes/ui/IntendEditor.php:45
-#: ../src/classes/ui/RegisterFlexiBeeForm.php:33
-msgid "Save"
-msgstr ""
-
-#: ../src/classes/ui/ColumnsForm.php:112
-msgid "Save & Back to list"
-msgstr ""
-
-#: ../src/classes/ui/ColumnsForm.php:121
-msgid "Save and next"
-msgstr ""
-
-#: ../src/classes/ui/DataGrid.php:93
-msgid "Add"
-msgstr "Přidat"
-
-#: ../src/classes/ui/DataGrid.php:94 ../src/intend.php:73
-msgid "Edit"
-msgstr "Upravit"
-
-#: ../src/classes/ui/DataGrid.php:95
-msgid "Delete"
-msgstr "Smazt"
-
-#: ../src/classes/ui/DataGrid.php:103 ../src/classes/ui/FlexiDataGrid.php:123
-msgid "Title missing"
-msgstr "Chybějící titulek"
-
-#: ../src/classes/ui/DataGrid.php:201 ../src/classes/ui/DataGrid.php:241
-msgid "Please select any rows"
-msgstr ""
-
-#: ../src/classes/ui/FlexiBeeStatus.php:25
-msgid "Communication error"
-msgstr ""
-
-#: ../src/classes/ui/FlexiDataGrid.php:99
-msgid "Select All"
-msgstr ""
-
-#: ../src/classes/ui/FlexiDataGrid.php:226
-#: ../src/classes/ui/FlexiDataGrid.php:263
-#: ../src/classes/ui/FlexiDataGrid.php:300
-#: ../src/classes/ui/FlexiDataGrid.php:345
-msgid "Please mark some rows"
-msgstr ""
-
-#: ../src/classes/ui/FuelUX/Selectlist.php:48
-msgid "Toggle Dropdown"
-msgstr ""
-
-#: ../src/classes/ui/InvoiceForm.php:24
-msgid "Invoice"
-msgstr ""
-
-#: ../src/classes/ui/InvoiceForm.php:24
-#, php-format
-msgid "Invoice #%s"
-msgstr ""
-
-#: ../src/classes/ui/InvoiceForm.php:39
-msgid "From"
-msgstr ""
-
-#: ../src/classes/ui/InvoiceForm.php:46
-msgid "To"
-msgstr ""
-
-#: ../src/classes/ui/InvoiceForm.php:67
-msgid "Service"
-msgstr ""
-
-#: ../src/classes/ui/InvoiceForm.php:67
-msgid "Hrs/Qty"
-msgstr ""
-
-#: ../src/classes/ui/InvoiceForm.php:68
-msgid "Rate/Price"
-msgstr ""
-
-#: ../src/classes/ui/InvoiceForm.php:68 ../src/classes/ui/InvoiceForm.php:91
-msgid "Sub Total"
-msgstr ""
-
-#: ../src/classes/ui/InvoiceForm.php:92
-msgid "TAX"
-msgstr ""
-
-#: ../src/classes/ui/InvoiceForm.php:93
-msgid "Total"
-msgstr ""
-
-#: ../src/classes/ui/MainMenu.php:68
+#: src/budget.php:41 src/FlexiBudget/Ui/MainMenu.php:49
 msgid "New Budget"
 msgstr "Nový rozpočet"
 
-#: ../src/classes/ui/MainMenu.php:69
+#: src/budgets.php:21 src/FlexiBudget/Ui/MainMenu.php:50
 msgid "Budget listing"
 msgstr "Přehled rozpočtů"
 
-#: ../src/classes/ui/MainMenu.php:73 ../src/index.php:25 ../src/intend.php:40
-#: ../src/intend.php:69 ../src/intend.php:74
-msgid "Intend"
-msgstr "Záměr"
-
-#: ../src/classes/ui/MainMenu.php:75
-msgid "New Intend"
-msgstr "Nový záměr"
-
-#: ../src/classes/ui/MainMenu.php:76
-msgid "Intend listing"
-msgstr "Přehled záměrů"
-
-#: ../src/classes/ui/MainMenu.php:80
-msgid "Request"
-msgstr "Požadavek"
-
-#: ../src/classes/ui/MainMenu.php:82
-msgid "Create invoice"
-msgstr ""
-
-#: ../src/classes/ui/MainMenu.php:83
-msgid "Choose invoice"
-msgstr ""
-
-#: ../src/classes/ui/MainMenu.php:84
-msgid "Invoices list"
-msgstr ""
-
-#: ../src/classes/ui/MainMenu.php:103 ../src/users.php:19
-msgid "Users"
-msgstr ""
-
-#: ../src/classes/ui/MainMenu.php:105
-msgid "New users"
-msgstr ""
-
-#: ../src/classes/ui/MainMenu.php:106
-msgid "User listing"
-msgstr "Přehled uživatelů"
-
-#: ../src/classes/ui/OpenIDLoginForm.php:21
-msgid "OpenID Provider"
-msgstr ""
-
-#: ../src/classes/ui/OpenIDLoginForm.php:22
-msgid "Please use your OpenID provider"
-msgstr ""
-
-#: ../src/classes/ui/OpenIDLoginForm.php:23
-msgid "Authenticate"
-msgstr ""
-
-#: ../src/classes/ui/PageBottom.php:22
-msgid "Podpora"
-msgstr ""
-
-#: ../src/classes/ui/PageBottom.php:34
-msgid "&copy; 2016 Vitex Software"
-msgstr ""
-
-#: ../src/classes/ui/RegisterFlexiBeeForm.php:22
-msgid "FlexiBee instance Name"
-msgstr ""
-
-#: ../src/classes/ui/RegisterFlexiBeeForm.php:24
-msgid "RestAPI endpoint url"
-msgstr ""
-
-#: ../src/classes/ui/RegisterFlexiBeeForm.php:26
-msgid "REST API Username"
-msgstr ""
-
-#: ../src/classes/ui/RegisterFlexiBeeForm.php:28
-msgid "Rest API Password"
-msgstr ""
-
-#: ../src/classes/ui/RegisterFlexiBeeForm.php:30
-msgid "Company Code"
-msgstr ""
-
-#: ../src/classes/ui/RegisterFlexiBeeForm.php:31
-msgid "Read/Write access ?"
-msgstr ""
-
-#: ../src/classes/ui/UserForm.php:32 ../src/createaccount.php:142
-msgid "Firstname"
-msgstr "Jméno"
-
-#: ../src/classes/ui/UserForm.php:34 ../src/createaccount.php:144
-msgid "Lastname"
-msgstr "Příjmení"
-
-#: ../src/classes/ui/UserForm.php:36 ../src/passwordrecovery.php:78
-msgid "Email"
-msgstr ""
-
-#: ../src/classes/ui/UserForm.php:38
-msgid "Login Name"
-msgstr ""
-
-#: ../src/classes/ui/UserForm.php:41
-msgid "Icon"
-msgstr ""
-
-#: ../src/classes/ui/UserForm.php:45
-msgid "Uložit"
-msgstr ""
-
-#: ../src/classes/ui/VoteForm.php:32
-msgid "Vote"
-msgstr "Volba"
-
-#: ../src/classes/ui/VotingShow.php:24
-msgid "Voting Results"
-msgstr "Výsledky"
-
-#: ../src/classes/ui/VotingShow.php:26
-msgid "not yet"
-msgstr "zatím nehlasováno"
-
-#: ../src/classes/ui/VotingShow.php:29
-msgid "Abstain to vote"
-msgstr ""
-
-#: ../src/classes/ui/WebPage.php:85
-msgid "Sign in as admin first"
-msgstr ""
-
-#: ../src/createaccount.php:39
-msgid "Mail address is too short"
-msgstr ""
-
-#: ../src/createaccount.php:42
-msgid "invalid mail address"
-msgstr ""
-
-#: ../src/createaccount.php:49
-#, php-format
-msgid "Mail address %s is allready registered"
-msgstr ""
-
-#: ../src/createaccount.php:58
-msgid "password is too short"
-msgstr ""
-
-#: ../src/createaccount.php:61
-msgid "Password control does not match"
-msgstr ""
-
-#: ../src/createaccount.php:71
-#, php-format
-msgid "Username %s is used. Please choose another one"
-msgstr ""
-
-#: ../src/createaccount.php:94
-msgid "Admin account created"
-msgstr ""
-
-#: ../src/createaccount.php:97
-msgid "User account created"
-msgstr ""
-
-#: ../src/createaccount.php:103
-msgid "Sign On info"
-msgstr ""
-
-#: ../src/createaccount.php:111
-#, php-format
-msgid "New Sign On to FlexiBudget: %s"
-msgstr ""
-
-#: ../src/createaccount.php:114
-msgid "New User:\n"
-msgstr ""
-
-#: ../src/createaccount.php:123
-msgid "User create failed"
-msgstr ""
-
-#: ../src/createaccount.php:125
-msgid "Failed registraton"
-msgstr ""
-
-#: ../src/createaccount.php:132 ../src/login.php:78
-msgid "Sign On"
-msgstr ""
-
-#: ../src/createaccount.php:134
-msgid "Singn On"
-msgstr ""
-
-#: ../src/createaccount.php:146
-msgid "User name"
-msgstr "Uživatelské jméno"
-
-#: ../src/createaccount.php:150
-msgid "Password confirmation"
-msgstr ""
-
-#: ../src/createaccount.php:152
-msgid "eMail address"
-msgstr ""
-
-#: ../src/createaccount.php:155
-msgid "Register"
-msgstr ""
-
-#: ../src/createaccount.php:156
-msgid "finish registration"
-msgstr ""
-
-#: ../src/createinvoice.php:15
-msgid "Faktura"
-msgstr ""
-
-#: ../src/flexibee.php:15
-msgid "FlexiBee instance"
-msgstr ""
-
-#: ../src/flexibee.php:23
-msgid "Error saving FlexiBee instance"
-msgstr ""
-
-#: ../src/flexibee.php:26
-msgid "FlexiBee instance Saved"
-msgstr ""
-
-#: ../src/flexibee.php:34
-msgid "New FlexiBee instance"
-msgstr ""
-
-#: ../src/index.php:23 ../src/request.php:15
-msgid "Request for payment"
-msgstr "Žádost o proplacení"
-
-#: ../src/intend.php:31
-msgid "Intend was not saved"
-msgstr "Záměr nebyl uložen"
-
-#: ../src/intend.php:33
-msgid "Intend was saved"
-msgstr "Záměr byl uložen"
-
-#: ../src/intend.php:71
-msgid "Votes"
-msgstr "Hlasy"
-
-#: ../src/intends.php:15 ../src/intends.php:17
-msgid "Intends"
-msgstr "Záměry"
-
-#: ../src/invoices.php:15 ../src/invoices.php:17
-msgid "Invoices"
-msgstr ""
-
-#: ../src/login.php:14
-msgid "Cookies required"
-msgstr ""
-
-#: ../src/login.php:30
-msgid "Signed As: "
-msgstr ""
-
-#: ../src/login.php:36
-msgid "Please enter your Login information"
-msgstr ""
-
-#: ../src/login.php:50
-msgid "Welcome to FlexiBudget"
-msgstr ""
-
-#: ../src/login.php:60
-msgid "Singn In"
-msgstr ""
-
-#: ../src/login.php:64 ../src/passwordrecovery.php:47
-msgid "Username"
-msgstr "Uživatelské jméno"
-
-#: ../src/login.php:74 ../src/passwordrecovery.php:73
-msgid "Password Recovery"
-msgstr ""
-
-#: ../src/logout.php:24
-msgid "Good bye"
-msgstr "Nashledanou"
-
-#: ../src/logout.php:29
-msgid ""
-"\n"
-"Thank you for your patronage and look forward to another visit"
-msgstr ""
-
-#: ../src/passwordrecovery.php:41
-#, php-format
-msgid "New password for %s"
-msgstr ""
-
-#: ../src/passwordrecovery.php:45
-msgid "Sign On informations was changed"
-msgstr ""
-
-#: ../src/passwordrecovery.php:52
-#, php-format
-msgid "Your new password was sent to %s"
-msgstr ""
-
-#: ../src/passwordrecovery.php:56
-#, php-format
-msgid "unknow email address %s"
-msgstr ""
-
-#: ../src/passwordrecovery.php:60
-msgid "Please enter your email."
-msgstr ""
-
-#: ../src/passwordrecovery.php:63
-msgid "Lost password recovery"
-msgstr "Obnova ztraceného hesla"
-
-#: ../src/passwordrecovery.php:67
-msgid "Tip"
-msgstr ""
-
-#: ../src/passwordrecovery.php:69
-msgid ""
-"Forgot your password? Enter your e-mail address you entered during the "
-"registration and we will send you a new one."
-msgstr ""
-
-#: ../src/passwordrecovery.php:77
-msgid "Send New Password"
-msgstr ""
-
-#: ../src/passwordrecovery.php:94
-msgid "Continue"
-msgstr ""
-
-#: ../src/request.php:20
-msgid "Create new invoice"
-msgstr ""
-
-#: ../src/request.php:23
-msgid "Choose existing invoice"
-msgstr ""
-
-#: ../src/rights.php:15 ../src/settings.php:20
-msgid "Oprávnění"
-msgstr ""
-
-#: ../src/settings.php:18
+#: src/changepassword.php:27
+msgid "Current password is wrong"
+msgstr "Stávající heslo není správné"
+
+#: src/changepassword.php:29 src/createaccount.php:31
+msgid "Password must have at least 8 characters"
+msgstr "Heslo musí mít alespoň 8 znaků"
+
+#: src/changepassword.php:31 src/createaccount.php:33
+msgid "Passwords do not match"
+msgstr "Hesla se neshodují"
+
+#: src/changepassword.php:34
+msgid "Password changed"
+msgstr "Heslo bylo změněno"
+
+#: src/changepassword.php:38 src/FlexiBudget/Ui/MainMenu.php:64
+#: src/settings.php:22
 msgid "Password Change"
 msgstr "Změna hesla"
 
-#: ../src/settings.php:25
-msgid "Init FlexiBee"
+#: src/changepassword.php:41
+msgid "Current password"
+msgstr "Stávající heslo"
+
+#: src/changepassword.php:41
+msgid "New password"
+msgstr "Nové heslo"
+
+#: src/changepassword.php:41 src/createaccount.php:59
+msgid "Password confirmation"
+msgstr "Potvrzení hesla"
+
+#: src/changepassword.php:45 src/FlexiBudget/Ui/RecordForm.php:72
+msgid "Save"
+msgstr "Uložit"
+
+#: src/createaccount.php:29 src/user.php:61
+msgid "A valid login and e-mail are required"
+msgstr "Je nutné zadat platné přihlašovací jméno a e-mail"
+
+#: src/createaccount.php:35
+msgid "This login or e-mail is already taken"
+msgstr "Toto jméno nebo e-mail už někdo používá"
+
+#: src/createaccount.php:44
+msgid "Account created. You can sign in now."
+msgstr "Účet byl vytvořen. Nyní se můžete přihlásit."
+
+#: src/createaccount.php:52 src/createaccount.php:63
+#: src/FlexiBudget/Ui/MainMenu.php:70
+msgid "Sign Up"
+msgstr "Registrace"
+
+#: src/createaccount.php:59 src/login.php:37
+msgid "Password"
+msgstr "Heslo"
+
+#: src/createinvoice.php:21 src/FlexiBudget/Ui/MainMenu.php:57
+msgid "Create new invoice"
+msgstr "Vytvořit novou fakturu"
+
+#: src/flexibee.php:40
+msgid "AbraFlexi server"
+msgstr "Server AbraFlexi"
+
+#: src/FlexiBudget/Budget.php:32 src/FlexiBudget/FlexiBees.php:33
+#: src/FlexiBudget/Intend.php:32
+msgid "Name"
+msgstr "Jméno"
+
+#: src/FlexiBudget/Budget.php:33
+msgid "Year"
+msgstr "Rok"
+
+#: src/FlexiBudget/Budget.php:34 src/FlexiBudget/Intend.php:35
+msgid "Goodman"
+msgstr "Hospodář"
+
+#: src/FlexiBudget/Budget.php:35 src/FlexiBudget/Intend.php:39
+msgid "Approval At"
+msgstr "Schváleno kde"
+
+#: src/FlexiBudget/Budget.php:54
+#, php-format
+msgid "Incomes for %s"
+msgstr "Příjmy: %s"
+
+#: src/FlexiBudget/Budget.php:55
+#, php-format
+msgid "Outcomes for %s"
+msgstr "Výdaje: %s"
+
+#: src/FlexiBudget/Budget.php:56
+#, php-format
+msgid "new intend for %s"
+msgstr "nový záměr pro %s"
+
+#: src/FlexiBudget/Engine.php:84
+msgid "Name is required"
+msgstr "Název je povinný"
+
+#: src/FlexiBudget/Engine.php:99
+#, php-format
+msgid "%s saved"
+msgstr "%s: uloženo"
+
+#: src/FlexiBudget/Engine.php:133
+#, php-format
+msgid "%s deleted"
+msgstr "%s: smazáno"
+
+#: src/FlexiBudget/FlexiBees.php:34
+msgid "RestAPI endpoint url"
+msgstr "URL REST API"
+
+#: src/FlexiBudget/FlexiBees.php:35
+msgid "REST API Username"
+msgstr "Uživatel REST API"
+
+#: src/FlexiBudget/FlexiBees.php:36
+msgid "Rest API Password"
+msgstr "Heslo REST API"
+
+#: src/FlexiBudget/FlexiBees.php:37
+msgid "Company Code"
+msgstr "Kód firmy"
+
+#: src/FlexiBudget/FlexiBees.php:38
+msgid "Read/Write access ?"
+msgstr "Přístup pro zápis?"
+
+#: src/FlexiBudget/Intend.php:33 src/FlexiBudget/Ui/InvoiceForm.php:37
+msgid "Description"
+msgstr "Popisek"
+
+#: src/FlexiBudget/Intend.php:34
+msgid "Limit"
+msgstr "Limit"
+
+#: src/FlexiBudget/Intend.php:36
+msgid "Valid From"
+msgstr "Platí od"
+
+#: src/FlexiBudget/Intend.php:37
+msgid "Valid To"
+msgstr "Platí do"
+
+#: src/FlexiBudget/Intend.php:38
+msgid "Accept URL"
+msgstr "URL pro schválení"
+
+#: src/FlexiBudget/Ui/DeleteButton.php:25
+msgid "Really delete ?"
+msgstr "Opravdu smazat ?"
+
+#: src/FlexiBudget/Ui/DeleteButton.php:27
+msgid "Delete"
+msgstr "Smazt"
+
+#: src/FlexiBudget/Ui/FlexiBeeStatus.php:28 src/invoices.php:39
+msgid "AbraFlexi is not configured"
+msgstr "AbraFlexi není nastaveno"
+
+#: src/FlexiBudget/Ui/InvoiceForm.php:28
+msgid "Invoice"
+msgstr "Faktura"
+
+#: src/FlexiBudget/Ui/InvoiceForm.php:28
+#, php-format
+msgid "Invoice #%s"
+msgstr "Faktura č. %s"
+
+#: src/FlexiBudget/Ui/InvoiceForm.php:32
+msgid "From"
+msgstr "Od"
+
+#: src/FlexiBudget/Ui/InvoiceForm.php:33
+msgid "To"
+msgstr "Komu"
+
+#: src/FlexiBudget/Ui/InvoiceForm.php:37
+msgid "Service"
+msgstr "Služba"
+
+#: src/FlexiBudget/Ui/InvoiceForm.php:37
+msgid "Hrs/Qty"
+msgstr "Hodiny/množství"
+
+#: src/FlexiBudget/Ui/InvoiceForm.php:37
+msgid "Rate/Price"
+msgstr "Sazba/cena"
+
+#: src/FlexiBudget/Ui/InvoiceForm.php:37
+msgid "Sub Total"
+msgstr "Mezisoučet"
+
+#: src/FlexiBudget/Ui/MainMenu.php:48
+msgid "Budget"
+msgstr "Rozpočet"
+
+#: src/FlexiBudget/Ui/MainMenu.php:52 src/intend.php:46
+msgid "Intend"
+msgstr "Záměr"
+
+#: src/FlexiBudget/Ui/MainMenu.php:53 src/intend.php:41
+msgid "New Intend"
+msgstr "Nový záměr"
+
+#: src/FlexiBudget/Ui/MainMenu.php:54 src/intends.php:21
+msgid "Intend listing"
+msgstr "Přehled záměrů"
+
+#: src/FlexiBudget/Ui/MainMenu.php:56
+msgid "Request"
+msgstr "Požadavek"
+
+#: src/FlexiBudget/Ui/MainMenu.php:58 src/invoices.php:21
+msgid "Invoices"
+msgstr "Faktury"
+
+#: src/FlexiBudget/Ui/MainMenu.php:60 src/users.php:21
+msgid "Users"
+msgstr "Uživatelé"
+
+#: src/FlexiBudget/Ui/MainMenu.php:62
+msgid "My profile"
+msgstr "Můj profil"
+
+#: src/FlexiBudget/Ui/MainMenu.php:63 src/settings.php:21
+msgid "Settings"
+msgstr "Nastavení"
+
+#: src/FlexiBudget/Ui/MainMenu.php:66
+msgid "Sign Off"
+msgstr "Odhlásit"
+
+#: src/FlexiBudget/Ui/MainMenu.php:71 src/login.php:34 src/login.php:38
+#: src/login.php:42 src/logout.php:25
+msgid "Sign In"
+msgstr "Přihlásit"
+
+#: src/FlexiBudget/Ui/PageBottom.php:27
+msgid "Support"
+msgstr "Podpora"
+
+#: src/FlexiBudget/Ui/RecordListing.php:25
+msgid "ID"
+msgstr "ID"
+
+#: src/FlexiBudget/Ui/VoteForm.php:29
+msgid "Your vote"
+msgstr "Váš hlas"
+
+#: src/FlexiBudget/Ui/VoteForm.php:30
+msgid "Vote"
+msgstr "Volba"
+
+#: src/FlexiBudget/Ui/VoteOptions.php:26 src/FlexiBudget/Ui/VotingShow.php:31
+msgid "Abstain"
+msgstr "Zdržuji se"
+
+#: src/FlexiBudget/Ui/VoteOptions.php:26 src/FlexiBudget/Ui/VotingShow.php:29
+msgid "Yes"
+msgstr "Ano"
+
+#: src/FlexiBudget/Ui/VoteOptions.php:26 src/FlexiBudget/Ui/VotingShow.php:30
+msgid "No"
+msgstr "Ne"
+
+#: src/FlexiBudget/Ui/VotingShow.php:28
+msgid "Not yet"
+msgstr "Zatím ne"
+
+#: src/FlexiBudget/Ui/WebPage.php:57
+msgid "Sign in as admin first"
+msgstr "Nejprve se přihlaste jako správce"
+
+#: src/FlexiBudget/User.php:44
+msgid "First name"
+msgstr "Jméno"
+
+#: src/FlexiBudget/User.php:45
+msgid "Last name"
+msgstr "Příjmení"
+
+#: src/FlexiBudget/User.php:46 src/passwordrecovery.php:49
+msgid "e-mail"
+msgstr "e-mail"
+
+#: src/FlexiBudget/User.php:47 src/login.php:36
+msgid "Login"
+msgstr "Přihlašovací jméno"
+
+#: src/FlexiBudget/User.php:104
+msgid "Missing login or password"
+msgstr "Chybí jméno nebo heslo"
+
+#: src/FlexiBudget/User.php:113
+msgid "Invalid login or password"
+msgstr "Neplatné jméno nebo heslo"
+
+#: src/FlexiBudget/VoteSubject.php:43
+msgid "Accepted"
+msgstr "Pro"
+
+#: src/FlexiBudget/VoteSubject.php:44
+msgid "Denied"
+msgstr "Proti"
+
+#: src/FlexiBudget/VoteSubject.php:45
+msgid "Abstain on resolution"
+msgstr "Zdržel/a se"
+
+#: src/FlexiBudget/VoteSubject.php:46
+msgid "Need vote"
+msgstr "Zatím nevoleno"
+
+#: src/index.php:21
+msgid "FlexiBudget"
+msgstr "FlexiBudget"
+
+#: src/intend.php:47
+msgid "Votes"
+msgstr "Hlasy"
+
+#: src/intend.php:48
+msgid "Edit"
+msgstr "Upravit"
+
+#: src/invoices.php:34
+msgid "Code"
+msgstr "Kód"
+
+#: src/invoices.php:34
+msgid "Company"
+msgstr "Firma"
+
+#: src/invoices.php:34
+msgid "Issue date"
+msgstr "Datum vystavení"
+
+#: src/invoices.php:34
+msgid "Total"
+msgstr "Celkem"
+
+#: src/login.php:39
+msgid "Forgotten password?"
+msgstr "Zapomenuté heslo?"
+
+#: src/logout.php:24
+msgid "Good bye"
+msgstr "Nashledanou"
+
+#: src/passwordrecovery.php:31
+msgid "FlexiBudget password recovery"
+msgstr "FlexiBudget: obnova hesla"
+
+#: src/passwordrecovery.php:32
+#, php-format
+msgid ""
+"Login: %s\n"
+"New password: %s"
 msgstr ""
+"Přihlašovací jméno: %s\n"
+"Nové heslo: %s"
 
-#: ../src/template.php:15
-msgid "Vitex Software"
-msgstr "Vitex Software"
+#: src/passwordrecovery.php:43
+msgid "If the address is registered, a new password was sent to it"
+msgstr "Pokud je adresa registrována, bylo na ni odesláno nové heslo"
 
-#: ../src/transaction.php:29
-msgid "Transactiona"
-msgstr ""
+#: src/passwordrecovery.php:47
+msgid "Password recovery"
+msgstr "Obnova hesla"
 
-#: ../src/transaction.php:38
-msgid "Opravdu smazat ?"
-msgstr ""
+#: src/passwordrecovery.php:50
+msgid "Send new password"
+msgstr "Poslat nové heslo"
 
-#: ../src/transaction.php:39
-msgid "Ne"
-msgstr ""
+#: src/settings.php:25
+msgid "AbraFlexi servers"
+msgstr "Servery AbraFlexi"
 
-#: ../src/transaction.php:40
-msgid "Ano"
-msgstr ""
+#: src/treedatasource.php:62
+msgid "New node"
+msgstr "Nová položka"
 
-#: ../src/transactions.php:17
-msgid "Přehled transakcí"
-msgstr ""
+#: src/user.php:35
+msgid "Account deleted"
+msgstr "Účet byl smazán"
 
-#: ../src/transactions.php:19
-msgid "Transakce"
-msgstr ""
+#: src/user.php:41
+msgid "You cannot delete your own account"
+msgstr "Vlastní účet smazat nemůžete"
 
-#: ../src/try_auth.php:18
-msgid "Expected an OpenID URL"
-msgstr ""
+#: src/user.php:48
+msgid "Account saved"
+msgstr "Účet byl uložen"
 
-#: ../src/user.php:29
-msgid "User"
-msgstr "Uživatel"
-
-#: ../src/users.php:17
-msgid "Users Listing"
-msgstr "Přehled uživatelů"
-
-#: ../src/vote.php:23
-msgid "Vote accepted"
-msgstr "Hlas byl přijat"
-
-#: ../src/vote.php:25
-msgid "Vote acceptepting failed"
-msgstr "Volbu se nepodařilo přijmout"
-
-#: ../src/vote.php:28
-msgid "Voting error"
-msgstr "Chyba ukládání volby"
+#: src/vote.php:28
+msgid "Your vote was saved"
+msgstr "Váš hlas byl uložen"

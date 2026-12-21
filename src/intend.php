@@ -1,88 +1,56 @@
 <?php
+
+declare(strict_types=1);
+
 /**
- * FlexiBudget - Intend Page.
+ * This file is part of the FlexiBudget package
  *
- * @author     Vítězslav Dvořák <vitex@arachne.cz>
- * @copyright  2016 Vitex Software
+ * https://github.com/pirati-cz/FlexiBudget
+ *
+ * (c) Vítězslav Dvořák <http://vitexsoftware.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
  */
 
 namespace FlexiBudget;
 
-require_once 'includes/Init.php';
+require_once __DIR__.'/init.php';
 
 $oPage->onlyForLogged();
+$intend = new Intend(Ui\WebPage::getRequestValue('id', 'int') ?: null);
 
-$intend = new Intend($oPage->getRequestValue('id', 'int'));
+if (Ui\WebPage::isPosted()) {
+    if (isset($_POST['delete'])) {
+        if ($intend->delete()) {
+            $oPage->redirect('intends.php');
 
-
-switch ($oPage->getRequestValue('action')) {
-    default :
-        if ($oPage->getRequestValue('delete') == 'true') {
-            if ($intend->delete()) {
-                $oPage->redirect('intends.php');
-                exit;
-            }
+            exit;
         }
+    } else {
+        $intend->takeForm($_POST);
 
-        if ($oPage->isPosted()) {
-            $intend->takeData($_REQUEST);
+        if ($intend->save()) {
+            $oPage->redirect('intend.php?id='.$intend->getId());
 
-            if (is_null($intend->saveToSQL())) {
-                $intend->addStatusMessage(_('Intend was not saved'), 'warning');
-            } else {
-                $intend->addStatusMessage(_('Intend was saved'), 'success');
-            }
+            exit;
         }
-        break;
+    }
 }
 
+$title = $intend->getId() ? htmlspecialchars($intend->getRecordName()) : _('New Intend');
+$oPage->addToHeader(new Ui\PageTop($title));
 
-$oPage->addItem(new ui\PageTop(_('Intend').' '.$intend->getRecordName()));
-
-
-switch ($oPage->getRequestValue('action')) {
-    case 'delete':
-
-        $confirmBlock = new \Ease\TWB\Well();
-
-        $confirmBlock->addItem($intend);
-
-        $confirmator = $confirmBlock->addItem(new \Ease\TWB\Panel(_('Really delete ?')),
-            'danger');
-        $confirmator->addItem(new \Ease\TWB\LinkButton('?id='.$intend->getMyKey(),
-            _('No').' '.\Ease\TWB\Part::glyphIcon('ok'), 'success'));
-        $confirmator->addItem(new \Ease\TWB\LinkButton('?delete=true&'.$intend->myKeyColumn.'='.$intend->getMyKey(),
-            _('Yes').' '.\Ease\TWB\Part::glyphIcon('remove'), 'danger'));
-
-        $oPage->container->addItem(new \Ease\TWB\Panel('<strong>'.$intend->getName().'</strong>',
-            'info', $confirmBlock));
-
-        break;
-    default :
-
-//        $operationsMenu = $user->operationsMenu();
-//        $operationsMenu->setTagCss(['float' => 'right']);
-//        $operationsMenu->dropdown->addTagClass('pull-right');
-//
-
-        $intendTabs = new \Ease\TWB\Tabs('intendTabs');
-        $intendTabs->addTab(_('Intend'), new ui\SubjectShow($intend));
-
-        $intendTabs->addTab(_('Votes'), new ui\VotingShow($intend));
-
-        $intendTabs->addTab(_('Edit'),
-            new \Ease\TWB\Panel(_('Intend').' '.$intend->getRecordName(),
-            'warning', new ui\IntendEditor($intend)));
-
-        $oPage->container->addItem(new \Ease\TWB\Well($intendTabs));
-
-
-        break;
+if ($intend->getId()) {
+    $tabs = new \Ease\TWB5\Tabs();
+    $tabs->addTab(_('Intend'), new Ui\SubjectShow($intend), true);
+    $tabs->addTab(_('Votes'), new Ui\VotingShow($intend));
+    $tabs->addTab(_('Edit'), [new Ui\RecordForm($intend), new Ui\DeleteButton($intend->getId())]);
+    $oPage->container->addItem($tabs);
+} else {
+    $oPage->container->addItem(new \Ease\Html\H2Tag($title));
+    $oPage->container->addItem(new Ui\RecordForm($intend));
 }
 
-
-
-
-$oPage->addItem(new ui\PageBottom());
-
+$oPage->addToFooter(new Ui\PageBottom());
 $oPage->draw();

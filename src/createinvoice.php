@@ -1,31 +1,25 @@
 <?php
+
+declare(strict_types=1);
+
 /**
- * FlexiBudget - Hlavní strana.
+ * This file is part of the FlexiBudget package
  *
- * @author     Vítězslav Dvořák <vitex@arachne.cz>
- * @copyright  2016 Vitex Software
+ * https://github.com/pirati-cz/FlexiBudget
+ *
+ * (c) Vítězslav Dvořák <http://vitexsoftware.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
  */
 
 namespace FlexiBudget;
 
-require_once 'includes/Init.php';
+require_once __DIR__.'/init.php';
 
 $oPage->onlyForLogged();
+$oPage->addToHeader(new Ui\PageTop(_('Create new invoice')));
+$oPage->container->addItem(new Ui\InvoiceForm());
 
-$oPage->addItem(new ui\PageTop(_('Faktura')));
-
-
-//$newInvoiceUrl = (constant('FLEXIBEE_URL').'/c/'.constant('FLEXIBEE_COMPANY').'/faktura-prijata;new?inDesktopApp=true');
-//
-//$oPage->container->addItem(new \Ease\Html\IframeTag($newInvoiceUrl,
-//    ['style' => 'width: 100%; height: 600px', 'frameborder' => 0]));
-
-
-
-$invoice     = new \FlexiPeeHP\FakturaVydana();
-$invoiceForm = new ui\InvoiceForm($invoice);
-$oPage->container->addItem(new \Ease\TWB\Well($invoiceForm));
-
-$oPage->addItem(new ui\PageBottom());
-
+$oPage->addToFooter(new Ui\PageBottom());
 $oPage->draw();

@@ -1,61 +1,83 @@
 <?php
 
-namespace FlexiBudget;
+declare(strict_types=1);
 
 /**
- * FlexiBudget - Stránka uživatele.
+ * This file is part of the FlexiBudget package
  *
- * @author     Vítězslav Dvořák <vitex@arachne.cz>
- * @copyright  2015 Vitex Software
+ * https://github.com/pirati-cz/FlexiBudget
+ *
+ * (c) Vítězslav Dvořák <http://vitexsoftware.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
  */
-require_once 'includes/Init.php';
+
+namespace FlexiBudget;
+
+require_once __DIR__.'/init.php';
 
 $oPage->onlyForLogged();
+$me = \Ease\Shared::user();
+$user = new User(Ui\WebPage::getRequestValue('id', 'int') ?: (int) $me->getUserID());
 
-$user_id = $oPage->getRequestValue('id', 'int');
+if (!$user->getId()) {
+    $oPage->redirect('users.php');
 
-$user = Engine::doThings($oPage);
-if (is_null($user)) {
-    $user = new User($user_id);
+    exit;
 }
 
-if ($oPage->getGetValue('delete', 'bool') == 'true') {
-    if ($user->delete()) {
-        $oPage->redirect('users.php');
-        exit;
+$editable = $me->canEdit($user);
+
+if (Ui\WebPage::isPosted() && $editable) {
+    if (isset($_POST['delete'])) {
+        if ($user->getId() !== (int) $me->getUserID() && $user->deleteFromSQL(['id' => $user->getId()])) {
+            $me->addStatusMessage(_('Account deleted'), 'success');
+            $oPage->redirect('users.php');
+
+            exit;
+        }
+
+        $me->addStatusMessage(_('You cannot delete your own account'), 'warning');
+    } else {
+        $user->takeForm($_POST);
+
+        if (User::isValidLogin((string) $user->getDataValue('login'))) {
+            try {
+                $user->saveToSQL(array_intersect_key($user->getData(), $user->columns + ['id' => true]));
+                $me->addStatusMessage(_('Account saved'), 'success');
+
+                if ($user->getId() === (int) $me->getUserID()) {
+                    $user->userID = $user->getId();
+                    $user->setUserLogin((string) $user->getDataValue('login'));
+                    $user->logged = true;
+                    \Ease\Shared::user($user);
+                    $me = $user;
+                }
+            } catch (\Exception $exc) {
+                $me->addStatusMessage(htmlspecialchars($exc->getMessage()), 'error');
+            }
+        } else {
+            $me->addStatusMessage(_('A valid login and e-mail are required'), 'warning');
+        }
     }
 }
 
-$oPage->addItem(new ui\PageTop(_('User')));
+$oPage->addToHeader(new Ui\PageTop(htmlspecialchars($user->getUserName())));
+$oPage->container->addItem(new \Ease\Html\H2Tag([
+    new \Ease\Html\ImgTag(htmlspecialchars($user->getIcon()), '', ['height' => '48']),
+    ' '.htmlspecialchars($user->getUserName()),
+]));
 
-switch ($oPage->getRequestValue('action')) {
-    case 'delete':
+if ($editable) {
+    $oPage->container->addItem(new Ui\RecordForm($user));
 
-        $confirmBlock = new \Ease\TWB\Well();
-
-        $confirmBlock->addItem($user);
-
-        $confirmator = $confirmBlock->addItem(new \Ease\TWB\Panel(_('Really delete ?')),
-            'danger');
-        $confirmator->addItem(new \Ease\TWB\LinkButton('user.php?id='.$user->getId(),
-            _('No').' '.\Ease\TWB\Part::glyphIcon('ok'), 'success'));
-        $confirmator->addItem(new \Ease\TWB\LinkButton('?delete=true&'.$user->myKeyColumn.'='.$user->getID(),
-            _('Yes').' '.\Ease\TWB\Part::glyphIcon('remove'), 'danger'));
-
-        $oPage->container->addItem(new \Ease\TWB\Panel('<strong>'.$user->getUserName().'</strong>', 'info', $confirmBlock));
-
-        break;
-    default :
-
-        $operationsMenu = $user->operationsMenu();
-        $operationsMenu->setTagCss(['float' => 'right']);
-        $operationsMenu->dropdown->addTagClass('pull-right');
-
-        $oPage->container->addItem(new \Ease\TWB\Panel([ new \Ease\Html\ImgTag($user->getIcon(),$user->getUserLogin(),['class'=>'list-icon']) ,' <strong>'.$user->getUserName().'</strong>',
-            $operationsMenu], 'info', new ui\UserForm($user)));
-        break;
+    if ($user->getId() !== (int) $me->getUserID()) {
+        $oPage->container->addItem(new Ui\DeleteButton($user->getId()));
+    }
+} else {
+    $oPage->container->addItem(new \Ease\Html\PTag(htmlspecialchars((string) $user->getDataValue('email'))));
 }
 
-$oPage->addItem(new ui\PageBottom());
-
+$oPage->addToFooter(new Ui\PageBottom());
 $oPage->draw();

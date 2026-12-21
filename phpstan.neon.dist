@@ -1,0 +1,10 @@
+parameters:
+    level: 1
+    paths:
+        - src
+        - tests
+    ignoreErrors:
+        # Pages receive $oPage from init.php
+        -
+            message: '#^Variable \$oPage might not be defined\.$#'
+            path: src/*.php

@@ -10,3 +10,12 @@
 /debian/lastversion
 /composer.lock
 
+.env
+*.sqlite
+.phpunit.cache
+.php-cs-fixer.cache
+debian/.debhelper/
+debian/debhelper-build-stamp
+debian/tmp/
+debian/*.substvars
+debian/*.log

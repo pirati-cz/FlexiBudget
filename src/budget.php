@@ -1,77 +1,51 @@
 <?php
+
+declare(strict_types=1);
+
 /**
- * FlexiBudget - Budget Page.
+ * This file is part of the FlexiBudget package
  *
- * @author     Vítězslav Dvořák <vitex@arachne.cz>
- * @copyright  2016 Vitex Software
+ * https://github.com/pirati-cz/FlexiBudget
+ *
+ * (c) Vítězslav Dvořák <http://vitexsoftware.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
  */
 
 namespace FlexiBudget;
 
-require_once 'includes/Init.php';
+require_once __DIR__.'/init.php';
 
 $oPage->onlyForLogged();
+$budget = new Budget(Ui\WebPage::getRequestValue('id', 'int') ?: null);
 
-$budget = new Budget($oPage->getRequestValue('id', 'int'));
+if (Ui\WebPage::isPosted()) {
+    if (isset($_POST['delete'])) {
+        if ($budget->delete()) {
+            $oPage->redirect('budgets.php');
 
-
-switch ($oPage->getRequestValue('action')) {
-    default :
-        if ($oPage->getRequestValue('delete') == 'true') {
-            if ($budget->delete()) {
-                $oPage->redirect('budgets.php');
-                exit;
-            }
+            exit;
         }
+    } else {
+        $budget->takeForm($_POST);
 
-        if ($oPage->isPosted()) {
-            $budget->takeData($_REQUEST);
+        if ($budget->save()) {
+            $oPage->redirect('budget.php?id='.$budget->getId());
 
-            if (is_null($budget->saveToSQL())) {
-                $budget->addStatusMessage(_('Budget was not saved'), 'warning');
-            } else {
-                $budget->addStatusMessage(_('Budget was saved'), 'success');
-                $budget->loadFromSQL(); //Reload Approval Date if any
-            }
+            exit;
         }
-        break;
+    }
 }
 
+$title = $budget->getId() ? htmlspecialchars($budget->getRecordName()) : _('New Budget');
+$oPage->addToHeader(new Ui\PageTop($title));
+$oPage->container->addItem(new \Ease\Html\H2Tag($title));
+$oPage->container->addItem(new Ui\RecordForm($budget));
 
-$oPage->addItem(new ui\PageTop(_('Budget').' '.$budget->getRecordName()));
-
-
-switch ($oPage->getRequestValue('action')) {
-    case 'delete':
-
-        $confirmBlock = new \Ease\TWB\Well();
-
-        $confirmBlock->addItem($budget);
-
-        $confirmator = $confirmBlock->addItem(new \Ease\TWB\Panel(_('Really delete ?')),
-            'danger');
-        $confirmator->addItem(new \Ease\TWB\LinkButton('?id='.$budget->getMyKey(),
-            _('No').' '.\Ease\TWB\Part::glyphIcon('ok'), 'success'));
-        $confirmator->addItem(new \Ease\TWB\LinkButton('?delete=true&'.$budget->myKeyColumn.'='.$budget->getMyKey(),
-            _('Yes').' '.\Ease\TWB\Part::glyphIcon('remove'), 'danger'));
-
-        $oPage->container->addItem(new \Ease\TWB\Panel('<strong>'.$budget->getName().'</strong>',
-            'info', $confirmBlock));
-
-        break;
-    default :
-
-//        $operationsMenu = $user->operationsMenu();
-//        $operationsMenu->setTagCss(['float' => 'right']);
-//        $operationsMenu->dropdown->addTagClass('pull-right');
-//
-        $oPage->container->addItem(new \Ease\TWB\Panel(_('Budget').' '.$budget->getRecordName(),
-            $budget->getDataValue('approval_at') ? 'success' : 'warning', new ui\BudgetEditor($budget)));
-        break;
+if ($budget->getId()) {
+    $oPage->container->addItem(new Ui\DeleteButton($budget->getId()));
 }
 
-
-
-$oPage->addItem(new ui\PageBottom());
-
+$oPage->addToFooter(new Ui\PageBottom());
 $oPage->draw();

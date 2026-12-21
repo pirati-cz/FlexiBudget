@@ -1,14 +1,12 @@
 FlexiBudget
 ===========
 
-
 _Softwarová podpora finančního odboru a transparence u Pirátů_
 
-[![Source Code](http://img.shields.io/badge/source-pirati-cz/FlexiBudget-blue.svg?style=flat-square)](https://github.com/pirati-cz/FlexiBudget)
-[![Latest Version](https://img.shields.io/github/release/pirati-cz/FlexiBudget.svg?style=flat-square)](https://github.com/pirati-cz/FlexiBudget/releases)
-[![Software License](https://img.shields.io/badge/license-GPL-brightgreen.svg?style=flat-square)](https://github.com/pirati-cz/FlexiBudget/blob/master/LICENSE)
-[![Build Status](https://img.shields.io/travis/pirati-cz/FlexiBudget/master.svg?style=flat-square)](https://travis-ci.org/pirati-cz/FlexiBudget)
+[![Source Code](https://img.shields.io/badge/source-pirati--cz/FlexiBudget-blue.svg?style=flat-square)](https://github.com/pirati-cz/FlexiBudget)
 
+Uživatelé zadávají záměry (výdaje a příjmy), řadí je do stromu rozpočtů a hlasují o nich.
+Účetní doklady se čtou ze serveru [AbraFlexi](https://www.abraflexi.eu/).
 
 Proces schvalování faktur:
 
@@ -16,62 +14,44 @@ Proces schvalování faktur:
   *  **Hospodář kapitoly zkontroluje věcnou správnost** (správná rozpočtová položka, výdaj je předem domluvený, přiměřený, zboží bylo doručeno etc.)
   *  Hospodář nechá žádost **schválit příslušným orgánem** (hospodář, RP, RV, kraj dle částky)
   *  Po úspěšném schválení hospodář **předává žádost FO**
-  *  **FO provede kontrolu**, problémy řeší s hodpodářem.
+  *  **FO provede kontrolu**, problémy řeší s hospodářem.
   *  FO dává **příkaz k proplacení** a **zanáší fakturu do účetnictví** (popřípadě jí z předběžné mění na zaúčtovanou)
 
 Instalace z balíčků pro Debian/Ubuntu
 -------------------------------------
 
-V současnosti není k dispozici pirátský debianí repozitář, proto prosím využijte 
-[repozitář autora kódu](http://vitexsoftware.cz/repos.php):
+    sudo curl -fsSL https://repo.vitexsoftware.com/KEY.gpg -o /usr/share/keyrings/vitexsoftware-archive-keyring.gpg
+    echo "deb [signed-by=/usr/share/keyrings/vitexsoftware-archive-keyring.gpg] https://repo.vitexsoftware.com $(lsb_release -sc) main" | sudo tee /etc/apt/sources.list.d/vitexsoftware.list
+    sudo apt update
+    sudo apt install flexibudget flexibudget-sqlite    # nebo flexibudget-mysql
 
-    wget -O - http://v.s.cz/info@vitexsoftware.cz.gpg.key|sudo apt-key add -
-    echo deb http://v.s.cz/ stable main > /etc/apt/sources.list.d/vitexsoftware.list
-    aptitude update
-    aptitude install flexibudget
+Aplikace běží na `http://localhost/flexibudget/`.
 
-Vývoj
-=====
-
-Zdrojové kódy je možné stahnout z GitHubu:
-
-https://github.com/pirati-cz/FlexiBudget
-
-Závislosti
-----------
-
-Se nainstalují příkazem 
-
-    composer install
- 
-Database Init
--------------
-
-Aplikace využívá pro práci s databází PDO nicméně je testována pouze s MySQL a PgSQL 9.5
-
-Vytvoření uživatele a databáze PostgreSQL:
-
-    su postgres
-    psql 
-    CREATE USER flexibudget WITH PASSWORD 'flexibudget';
-    CREATE DATABASE flexibudget OWNER flexibudget;
-    \q
-
-
-Vytvoření uživatele a databáze MySQL:
-
-    mysqladmin -u root -p create flexibudget
-    mysql -u root -p -e "GRANT ALL PRIVILEGES ON flexibudget.* TO flexibudget@localhost IDENTIFIED BY 'flexibudget'"
-
-poté je třeba patřičně upravit konfigurační soubor **phinx.yml** a provést naplnění databáze. 
-Pro vývojové účely je na to připraven skript:
-
-    cd testing
-    ./reset.sh
-    
+**První zaregistrovaný účet se stane správcem**, zaregistrujte ho proto hned po instalaci.
+Registrace je otevřená: účet si může vytvořit kdokoli, kdo se na aplikaci dostane.
 
 Konfigurace
 -----------
 
-dpkg-reconfigure flexibudget
+Soubor `/etc/flexibudget/.env`: databáze, připojení k AbraFlexi (`ABRAFLEXI_*`)
+a odesílatel e-mailů (`EMAIL_FROM`). Databázi lze přenastavit pomocí
+`sudo dpkg-reconfigure flexibudget-sqlite` (nebo `flexibudget-mysql`).
 
+Aktualizace ze starší verze
+---------------------------
+
+Přihlášení přes OpenID bylo nahrazeno hesly. Stávající uživatelé si heslo nastaví
+přes „Zapomenuté heslo“ (vyžaduje funkční odesílání pošty).
+
+Vývoj
+-----
+
+Vyžaduje PHP 8.1 nebo novější a Composer.
+
+    composer install
+    cp .env.example .env     # ve výchozím stavu SQLite
+    make migration
+    make seed                # ukázková data, účty se známým heslem: nikdy ne v produkci
+    make serve               # http://localhost:8000
+
+Kontroly: `make tests`, `make static-code-analysis`, `make cs`.

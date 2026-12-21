@@ -150,3 +150,7 @@ body { background-image: linear-gradient(top, rgba(255,255,255,.5), rgba(255,255
 .list-icon { height: 20px }
 
 .tree { background: #c1e4ec; }
+#main-menu .nav-item:last-child .dropdown-menu {
+    right: 0;
+    left: auto;
+}

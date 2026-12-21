@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="web-application">
+  <id>cz.vitexsoftware.flexibudget</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-2.0-only</project_license>
+  <name>FlexiBudget</name>
+  <summary>Participatory budgeting on top of AbraFlexi</summary>
+  <description>
+    <p>
+      Web application for transparent financial decisions. Users propose expenses
+      and incomes, organise them into a budget tree and vote on them.
+    </p>
+  </description>
+  <developer id="com.vitexsoftware">
+    <name>VitexSoftware</name>
+  </developer>
+  <icon type="stock">flexibudget</icon>
+  <url type="homepage">https://github.com/pirati-cz/FlexiBudget</url>
+  <launchable type="url">http://localhost/flexibudget/</launchable>
+  <categories>
+    <category>Office</category>
+    <category>Finance</category>
+  </categories>
+  <content_rating type="oars-1.1"/>
+</component>

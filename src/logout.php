@@ -1,38 +1,29 @@
 <?php
 
-namespace FlexiBudget;
+declare(strict_types=1);
 
 /**
- * Sign Off page.
+ * This file is part of the FlexiBudget package
  *
- * @author    Vitex <vitex@hippy.cz>
- * @copyright Vitex@hippy.cz (G) 2009,2011
+ * https://github.com/pirati-cz/FlexiBudget
+ *
+ * (c) Vítězslav Dvořák <http://vitexsoftware.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
  */
-require_once 'includes/Init.php';
 
-if ($oUser->getUserID()) {
-    $oUser->logout();
-    $messagesBackup = $oUser->getStatusMessages(true);
-    \Ease\Shared::user(new \Ease\Anonym());
-    $oUser->addStatusMessages($messagesBackup);
-}
+namespace FlexiBudget;
 
-$oPage->addItem(new ui\PageTop(_('Sign Off')));
+require_once __DIR__.'/init.php';
 
-$byerow  = new \Ease\TWB\Row();
-$byerow->addColumn(2);
-$byeInfo = $byerow->addColumn(6, new \Ease\Html\H1Tag(_('Good bye')));
+$_SESSION = [];
+session_regenerate_id(true);
 
+$oPage->addItem(new \Ease\TWB5\Container([
+    new \Ease\Html\H2Tag(_('Good bye')),
+    new \Ease\TWB5\LinkButton('login.php', _('Sign In'), 'success'),
+], ['class' => 'text-center mt-5']));
 
-$byeInfo->addItem('<br/><br/><br/><br/>');
-$byeInfo->addItem(new \Ease\Html\Div(new \Ease\Html\ATag('login.php',
-    _('
-Thank you for your patronage and look forward to another visit'),
-    ['class' => 'jumbotron'])));
-$byeInfo->addItem('<br/><br/><br/><br/>');
-
-$oPage->container->addItem($byerow);
-
-$oPage->addItem(new ui\PageBottom());
-
+$oPage->addToFooter(new Ui\PageBottom());
 $oPage->draw();

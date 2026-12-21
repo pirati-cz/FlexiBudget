@@ -1,28 +1,25 @@
 <?php
+
+declare(strict_types=1);
+
 /**
- * FlexiBudget - Hlavní strana.
+ * This file is part of the FlexiBudget package
  *
- * @author     Vítězslav Dvořák <vitex@arachne.cz>
- * @copyright  2016 Vitex Software
+ * https://github.com/pirati-cz/FlexiBudget
+ *
+ * (c) Vítězslav Dvořák <http://vitexsoftware.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
  */
 
 namespace FlexiBudget;
 
-require_once 'includes/Init.php';
+require_once __DIR__.'/init.php';
 
 $oPage->onlyForLogged();
+$oPage->addToHeader(new Ui\PageTop(_('FlexiBudget')));
+$oPage->container->addItem(new Ui\Tree('tree'));
 
-$oPage->addItem(new ui\PageTop(_('FlexiBudget')));
-
-//$mainPageMenu = new ui\MainPageMenu();
-//$mainPageMenu->addMenuItem('images/budget.svg', _('Budget'), 'budgets.php');
-//$mainPageMenu->addMenuItem('images/request.svg', _('Request for payment'),
-//    'request.php');
-//$mainPageMenu->addMenuItem('images/intend.svg', _('Intend'), 'intends.php');
-//$oPage->container->addItem($mainPageMenu);
-
-
-$oPage->container->addItem(new \Ease\TWB\Well(new ui\Tree('tree')));
-$oPage->addItem(new ui\PageBottom());
-
+$oPage->addToFooter(new Ui\PageBottom());
 $oPage->draw();

@@ -1,32 +1,39 @@
 <?php
 
-namespace FlexiBudget;
+declare(strict_types=1);
 
 /**
- * FlexiBudget - about application.
+ * This file is part of the FlexiBudget package
  *
- * @author     Vítězslav Dvořák <info@vitexsoftware.cz>
- * @copyright  2016 Vitex Software.
+ * https://github.com/pirati-cz/FlexiBudget
+ *
+ * (c) Vítězslav Dvořák <http://vitexsoftware.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
  */
-use League\CommonMark\CommonMarkConverter;
 
-require_once 'includes/Init.php';
+namespace FlexiBudget;
 
-$oPage->addItem(new ui\PageTop(_('About application')));
+require_once __DIR__.'/init.php';
 
-$oPage->container->addItem(_('Used Libraries').':');
-$oPage->container->addItem('<br> FlexiPeeHP v'.\FlexiPeeHP\FlexiBeeRO::$libVersion);
-$oPage->container->addItem('<br> EasePHP Framework v'.\Ease\Atom::$frameworkVersion);
+$oPage->addToHeader(new Ui\PageTop(_('About')));
+$readme = __DIR__.'/../README.md';
 
-$oPage->container->addItem('<br/><br/><br/><br/>');
+if (is_file($readme)) {
+    $converter = new \League\CommonMark\CommonMarkConverter(['html_input' => 'strip', 'allow_unsafe_links' => false]);
+    $oPage->container->addItem(new \Ease\Html\DivTag((string) $converter->convert((string) file_get_contents($readme))));
+}
 
-$converter = new CommonMarkConverter();
+$versions = new \Ease\Html\UlTag();
 
-$oPage->container->addItem(new \Ease\Html\Div($converter->convertToHtml(file_get_contents('../README.md')),
-    ['class' => 'jumbotron']));
-$oPage->container->addItem('<br/><br/><br/><br/>');
+foreach (['vitexsoftware/ease-core', 'vitexsoftware/ease-twbootstrap5', 'vitexsoftware/ease-fluentpdo', 'spojenet/flexibee'] as $package) {
+    if (\Composer\InstalledVersions::isInstalled($package)) {
+        $versions->addItemSmart($package.' '.\Composer\InstalledVersions::getPrettyVersion($package));
+    }
+}
 
+$oPage->container->addItem($versions);
 
-$oPage->addItem(new ui\PageBottom());
-
+$oPage->addToFooter(new Ui\PageBottom());
 $oPage->draw();

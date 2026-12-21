@@ -1,35 +1,47 @@
 <?php
 
-namespace FlexiBudget;
+declare(strict_types=1);
 
 /**
- * SignIN page.
+ * This file is part of the FlexiBudget package
  *
- * @author    Vitex <vitex@hippy.cz>
- * @copyright Vitex@hippy.cz (C) 2016-2017
+ * https://github.com/pirati-cz/FlexiBudget
+ *
+ * (c) Vítězslav Dvořák <http://vitexsoftware.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
  */
-require_once 'includes/Init.php';
 
-if (!is_object($oUser)) {
-    $oPage->addStatusMessages(_('Cookies required'));
+namespace FlexiBudget;
+
+require_once __DIR__.'/init.php';
+
+if (Ui\WebPage::isPosted()) {
+    $user = new User();
+
+    if ($user->tryToLogin($_POST)) {
+        session_regenerate_id(true);
+        \Ease\Shared::user($user);
+        $back = (string) Ui\WebPage::getRequestValue('backurl');
+        // Only local paths are accepted as a return address.
+        $oPage->redirect(preg_match('~^/(?![/\\\\])~', $back) ? $back : 'index.php');
+
+        exit;
+    }
 }
 
-$oPage->addItem(new ui\PageTop(_('Sign In')));
+$oPage->addToHeader(new Ui\PageTop(_('Sign In')));
+$form = new \Ease\TWB5\Form(['method' => 'post']);
+$form->addItem(new \Ease\TWB5\FormGroup(_('Login'), new \Ease\Html\InputTag('login', htmlspecialchars((string) ($_POST['login'] ?? '')), ['type' => 'text', 'required' => 'required'])));
+$form->addItem(new \Ease\TWB5\FormGroup(_('Password'), new \Ease\Html\InputTag('password', '', ['type' => 'password', 'required' => 'required'])));
+$form->addItem(new \Ease\TWB5\SubmitButton(_('Sign In'), 'success'));
+$form->addItem(new \Ease\Html\ATag('passwordrecovery.php', _('Forgotten password?'), ['class' => 'ms-3']));
 
-$loginFace = new \Ease\Html\Div(null, ['id' => 'LoginFace']);
+$row = new \Ease\TWB5\Row();
+$row->addColumn(4, new \Ease\Html\ImgTag('images/password.png', _('Sign In'), ['class' => 'img-fluid']));
+$row->addColumn(8, $form);
+$oPage->container->addItem($row);
 
-$oPage->container->addItem($loginFace);
-
-$loginRow   = new \Ease\TWB\Row();
-$infoColumn = $loginRow->addItem(new \Ease\TWB\Col(4));
-
-$infoBlock = $infoColumn->addItem(new \Ease\TWB\Well(new \Ease\Html\ImgTag('images/password.png')));
-$infoBlock->addItem(_('Welcome to FlexiBudget'));
-$infoBlock->addItem(new ui\OpenIDLoginForm());
-
-
-$oPage->container->addItem($loginRow);
-
-$oPage->addItem(new ui\PageBottom());
-
+$oPage->addToFooter(new Ui\PageBottom());
 $oPage->draw();

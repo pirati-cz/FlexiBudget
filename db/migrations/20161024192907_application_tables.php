@@ -1,14 +1,26 @@
 <?php
 
+declare(strict_types=1);
+
+/**
+ * This file is part of the FlexiBudget package
+ *
+ * https://github.com/pirati-cz/FlexiBudget
+ *
+ * (c) Vítězslav Dvořák <http://vitexsoftware.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
 use Phinx\Migration\AbstractMigration;
 
 class ApplicationTables extends AbstractMigration
 {
-
     /**
      * Change Method.
      */
-    public function change()
+    public function change(): void
     {
         // Migration for table Budget
         $table = $this->table('Budget');
@@ -16,15 +28,22 @@ class ApplicationTables extends AbstractMigration
             ->addColumn('Name', 'string', ['null' => true, 'limit' => 45])
             ->addColumn('approval_at', 'date', ['null' => true])
             ->addColumn('Year', 'integer', ['limit' => 4])
-            ->addColumn('Created', 'timestamp', array('default' => 'CURRENT_TIMESTAMP'))
+            ->addColumn('Created', 'timestamp', ['default' => 'CURRENT_TIMESTAMP'])
             ->addColumn('Creator', 'integer', ['limit' => 11])
             ->addColumn('Goodman', 'integer', ['limit' => 11])
-            ->addForeignKey('Creator', 'user', 'id',
-                ['delete' => 'NO_ACTION', 'update' => 'NO_ACTION'])
-            ->addForeignKey('Goodman', 'user', 'id',
-                ['delete' => 'NO_ACTION', 'update' => 'NO_ACTION'])
+            ->addForeignKey(
+                'Creator',
+                'user',
+                'id',
+                ['delete' => 'NO_ACTION', 'update' => 'NO_ACTION'],
+            )
+            ->addForeignKey(
+                'Goodman',
+                'user',
+                'id',
+                ['delete' => 'NO_ACTION', 'update' => 'NO_ACTION'],
+            )
             ->create();
-
 
         // Migration for table BudgetRecord
         $table = $this->table('BudgetRecord');
@@ -33,10 +52,13 @@ class ApplicationTables extends AbstractMigration
             ->addColumn('Number', 'string', ['null' => true, 'limit' => 45])
             ->addColumn('Limit', 'decimal', ['null' => true])
             ->addColumn('Budget_id', 'integer', ['limit' => 11])
-            ->addForeignKey('Budget_id', 'Budget', 'id',
-                ['delete' => 'NO_ACTION', 'update' => 'NO_ACTION'])
+            ->addForeignKey(
+                'Budget_id',
+                'Budget',
+                'id',
+                ['delete' => 'NO_ACTION', 'update' => 'NO_ACTION'],
+            )
             ->create();
-
 
         // Migration for table Intend
         $table = $this->table('Intend');
@@ -48,16 +70,23 @@ class ApplicationTables extends AbstractMigration
             ->addColumn('End', 'date', ['null' => true])
             ->addColumn('AcceptURL', 'string', ['null' => true, 'limit' => 256])
             ->addColumn('approval_at', 'date', ['null' => true])
-            ->addColumn('Created', 'timestamp', array('default' => 'CURRENT_TIMESTAMP'))
+            ->addColumn('Created', 'timestamp', ['default' => 'CURRENT_TIMESTAMP'])
             ->addColumn('Creator', 'integer', ['limit' => 11])
             ->addColumn('Goodman', 'integer', ['limit' => 11])
-            ->addForeignKey('Creator', 'user', 'id',
-                ['delete' => 'NO_ACTION', 'update' => 'NO_ACTION'])
-            ->addForeignKey('Goodman', 'user', 'id',
-                ['delete' => 'NO_ACTION', 'update' => 'NO_ACTION'])
-//            ->addIndex(['Name', 'Description'], ['unique' => true])            
+            ->addForeignKey(
+                'Creator',
+                'user',
+                'id',
+                ['delete' => 'NO_ACTION', 'update' => 'NO_ACTION'],
+            )
+            ->addForeignKey(
+                'Goodman',
+                'user',
+                'id',
+                ['delete' => 'NO_ACTION', 'update' => 'NO_ACTION'],
+            )
+//            ->addIndex(['Name', 'Description'], ['unique' => true])
             ->create();
-
 
         // Migration for table Invoice
         $table = $this->table('Invoice');
@@ -71,15 +100,25 @@ class ApplicationTables extends AbstractMigration
             ->addColumn('user_id', 'integer', ['limit' => 11])
             ->addColumn('BudgetRecord_id', 'integer', ['limit' => 11])
             ->addColumn('Intend_id', 'integer', ['limit' => 11])
-            ->addForeignKey('user_id', 'user', 'id',
-                ['delete' => 'NO_ACTION', 'update' => 'NO_ACTION'])
-            ->addForeignKey('BudgetRecord_id', 'BudgetRecord', 'id',
-                ['delete' => 'NO_ACTION', 'update' => 'NO_ACTION'])
-            ->addForeignKey('Intend_id', 'Intend', 'id',
-                ['delete' => 'NO_ACTION', 'update' => 'NO_ACTION'])
+            ->addForeignKey(
+                'user_id',
+                'user',
+                'id',
+                ['delete' => 'NO_ACTION', 'update' => 'NO_ACTION'],
+            )
+            ->addForeignKey(
+                'BudgetRecord_id',
+                'BudgetRecord',
+                'id',
+                ['delete' => 'NO_ACTION', 'update' => 'NO_ACTION'],
+            )
+            ->addForeignKey(
+                'Intend_id',
+                'Intend',
+                'id',
+                ['delete' => 'NO_ACTION', 'update' => 'NO_ACTION'],
+            )
             ->create();
-
-
 
         // Migration for table Voting
         $table = $this->table('Voting');

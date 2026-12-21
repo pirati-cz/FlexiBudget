@@ -1,7 +1,12 @@
-FlexiBudget
-===========
-    
-    
+FlexiBudget for Debian
+======================
 
- -- Vítězslav Dvořák <info@vitexsoftware.cz>  Ne říj 21 15:17:56 CEST 2012
+Install the application together with one database backend:
 
+    apt install flexibudget flexibudget-sqlite    # or flexibudget-mysql
+
+The web interface is at http://localhost/flexibudget/ . The first account
+registered there becomes the administrator, so register it right after the
+installation.
+
+Configuration is in /etc/flexibudget/.env (AbraFlexi connection, mail sender).

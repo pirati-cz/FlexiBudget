@@ -1,31 +1,41 @@
 <?php
+
+declare(strict_types=1);
+
 /**
- * FlexiBudget - Vote acceptor.
+ * This file is part of the FlexiBudget package
  *
- * @author     Vítězslav Dvořák <vitex@arachne.cz>
- * @copyright  2016 Vitex Software
+ * https://github.com/pirati-cz/FlexiBudget
+ *
+ * (c) Vítězslav Dvořák <http://vitexsoftware.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
  */
 
 namespace FlexiBudget;
 
-require_once 'includes/Init.php';
+require_once __DIR__.'/init.php';
 
 $oPage->onlyForLogged();
+$subjects = ['intend' => Intend::class];
+$class = $subjects[(string) Ui\WebPage::getRequestValue('subject')] ?? null;
 
-$subject  = $oPage->getRequestValue('subject');
-$id       = $oPage->getRequestValue('id', 'int');
-$response = $oPage->getRequestValue('vote');
+if (Ui\WebPage::isPosted() && $class !== null) {
+    $subject = new $class(Ui\WebPage::getRequestValue('id', 'int') ?: null);
 
-if (!is_null($subject) && !is_null($id) && !is_null($response)) {
-    /** @var \FlexiBudget\VoteSubject Vote Subject Object     */
-    $acceptor = new $subject($id);
-    if ($acceptor->saveVote($response)) {
-        $acceptor->addStatusMessage(_('Vote accepted'), 'success');
-    } else {
-        $acceptor->addStatusMessage(_('Vote acceptepting failed'), 'error');
+    if ($subject->saveVote((string) ($_POST['vote'] ?? ''))) {
+        $subject->addStatusMessage(_('Your vote was saved'), 'success');
     }
-} else {
-    $oPage->addStatusMessage(_('Voting error'), 'error');
+
+    $oPage->redirect($subject->keyword.'.php?id='.$subject->getId());
+
+    exit;
 }
 
-$oPage->redirect(strtolower($acceptor->getMyTable()).'.php?id='.$id);
+$oPage->redirect('index.php');
+
+exit;
+
+$oPage->addToFooter(new Ui\PageBottom());
+$oPage->draw();
