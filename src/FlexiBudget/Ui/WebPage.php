@@ -32,6 +32,17 @@ class WebPage extends \Ease\TWB5\WebPage
         $this->container = $this->addToMain(new \Ease\TWB5\Container(null, ['class' => 'mt-3']));
     }
 
+    /**
+     * Is the value safe to redirect to, that is a path on this server?
+     *
+     * Browsers drop tabs and newlines and read a backslash as a slash, so any
+     * of those could turn an innocent looking path into "//other.host".
+     */
+    public static function isLocalPath(string $url): bool
+    {
+        return preg_match('~^/(?!/)[^\x00-\x20\x7f\\\\]*$~D', $url) === 1;
+    }
+
     public static function preferredLocale(): string
     {
         $available = ['cs' => 'cs_CZ', 'en' => 'en_US'];

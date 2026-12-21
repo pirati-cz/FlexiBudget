@@ -24,8 +24,7 @@ if (Ui\WebPage::isPosted()) {
         session_regenerate_id(true);
         \Ease\Shared::user($user);
         $back = (string) Ui\WebPage::getRequestValue('backurl');
-        // Only local paths are accepted as a return address.
-        $oPage->redirect(preg_match('~^/(?![/\\\\])~', $back) ? $back : 'index.php');
+        $oPage->redirect(Ui\WebPage::isLocalPath($back) ? $back : 'index.php');
 
         exit;
     }
