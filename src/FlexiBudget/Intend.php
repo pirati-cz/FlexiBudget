@@ -23,6 +23,7 @@ class Intend extends VoteSubject
     public string $keyword = 'intend';
     public string $myTable = 'Intend';
     public ?string $createColumn = 'Created';
+    public array $adminColumns = ['approval_at'];
 
     public function __construct($identifier = null, $options = [])
     {

@@ -1,3 +1,4 @@
+bin/flexibudget-admin              usr/bin
 debian/autoload.php                usr/share/php/flexibudget
 debian/tmp/composer.json           usr/lib/flexibudget
 debian/conf/phinx-adapter.php      usr/lib/flexibudget

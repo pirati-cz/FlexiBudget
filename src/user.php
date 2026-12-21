@@ -40,25 +40,28 @@ if (Ui\WebPage::isPosted() && $editable) {
 
         $me->addStatusMessage(_('You cannot delete your own account'), 'warning');
     } else {
+        $oldEmail = (string) $user->getDataValue('email');
         $user->takeForm($_POST);
+        $problem = $user->validateProfile();
 
-        if (User::isValidLogin((string) $user->getDataValue('login'))) {
+        // Whoever controls the address controls the account.
+        if ($problem === null && $user->getId() === (int) $me->getUserID() && $user->getDataValue('email') !== $oldEmail && !$me->validatePassword((string) ($_POST['current'] ?? ''))) {
+            $problem = _('Current password is wrong');
+        }
+
+        if ($problem !== null) {
+            $me->addStatusMessage($problem, 'warning');
+        } else {
             try {
                 $user->saveToSQL(array_intersect_key($user->getData(), $user->columns + ['id' => true]));
                 $me->addStatusMessage(_('Account saved'), 'success');
 
                 if ($user->getId() === (int) $me->getUserID()) {
-                    $user->userID = $user->getId();
-                    $user->setUserLogin((string) $user->getDataValue('login'));
-                    $user->logged = true;
-                    \Ease\Shared::user($user);
-                    $me = $user;
+                    $me->refresh();
                 }
             } catch (\Exception $exc) {
                 $me->addStatusMessage(htmlspecialchars($exc->getMessage()), 'error');
             }
-        } else {
-            $me->addStatusMessage(_('A valid login and e-mail are required'), 'warning');
         }
     }
 }
@@ -70,7 +73,13 @@ $oPage->container->addItem(new \Ease\Html\H2Tag([
 ]));
 
 if ($editable) {
-    $oPage->container->addItem(new Ui\RecordForm($user));
+    $form = new Ui\RecordForm($user);
+
+    if ($user->getId() === (int) $me->getUserID()) {
+        $form->addItem(new \Ease\TWB5\FormGroup(_('Current password (only to change the e-mail)'), new \Ease\Html\InputTag('current', '', ['type' => 'password', 'autocomplete' => 'current-password'])));
+    }
+
+    $oPage->container->addItem($form);
 
     if ($user->getId() !== (int) $me->getUserID()) {
         $oPage->container->addItem(new Ui\DeleteButton($user->getId()));

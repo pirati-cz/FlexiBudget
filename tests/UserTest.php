@@ -42,11 +42,82 @@ final class UserTest extends TestCase
         yield 'quote' => ['a"b', false];
     }
 
+    public function testSessionEndsWhenPasswordChangesOrAccountIsDisabled(): void
+    {
+        $session = self::account('session');
+        $session->loginSuccess();
+        self::assertTrue($session->refresh());
+
+        $other = new User($session->getId());
+        $other->passwordChange('another-password');
+        self::assertFalse($session->refresh());
+
+        $session->passwordChange('third-password');
+        self::assertTrue($session->refresh());
+        $session->updateToSQL(['id' => $session->getId(), 'enabled' => 0]);
+        self::assertFalse($session->refresh());
+    }
+
+    public function testResetTokenIsSingleUseAndRateLimited(): void
+    {
+        $user = self::account('reset');
+        $token = $user->issueResetToken();
+
+        self::assertNotNull($token);
+        self::assertNull((new User($user->getId()))->issueResetToken());
+        self::assertNull(User::findByResetToken('wrong'));
+        self::assertTrue(User::findByResetToken($token)->resetPassword('brand-new-password'));
+        self::assertNull(User::findByResetToken($token));
+    }
+
+    public function testExpiredResetTokenIsRefused(): void
+    {
+        $user = self::account('expired');
+        $token = $user->issueResetToken();
+        $user->updateToSQL(['id' => $user->getId(), 'reset_expires' => time() - 1]);
+
+        self::assertNull(User::findByResetToken($token));
+    }
+
+    public function testEmailBelongsToOneAccount(): void
+    {
+        self::account('first');
+        $second = new User();
+        $second->takeData(['login' => 'second', 'email' => 'first@example.com']);
+
+        self::assertNotNull($second->validateProfile());
+    }
+
+    public function testRecordsAreChangedOnlyByTheirPeople(): void
+    {
+        $creator = self::account('creator');
+        $stranger = self::account('stranger');
+        $admin = self::account('boss');
+        $admin->setAdmin(true);
+        $budget = new \FlexiBudget\Budget();
+        $budget->takeData(['id' => 42, 'Creator' => $creator->getId()]);
+
+        self::assertTrue($budget->canEdit($creator));
+        self::assertFalse($budget->canEdit($stranger));
+        self::assertTrue($budget->canEdit(new User($admin->getId())));
+    }
+
     public function testPasswordIsStoredAsVerifiableHash(): void
     {
         $hash = User::encryptPassword('secret123');
 
         self::assertNotSame('secret123', $hash);
         self::assertTrue(password_verify('secret123', $hash));
+    }
+
+    private static function account(string $login): User
+    {
+        $user = new User();
+        $user->insertToSQL(['login' => $login, 'email' => $login.'@example.com', 'password' => User::encryptPassword('secret123'), 'settings' => '{}', 'enabled' => 1]);
+
+        $created = new User();
+        $created->loadFromSQL(['login' => $login]);
+
+        return $created;
     }
 }

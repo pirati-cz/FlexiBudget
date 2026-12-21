@@ -30,7 +30,6 @@ if (Ui\WebPage::isPosted()) {
     } elseif ($password !== (string) ($_POST['confirmation'] ?? '')) {
         $me->addStatusMessage(_('Passwords do not match'), 'warning');
     } elseif ($me->passwordChange($password)) {
-        $me->setDataValue('password', User::encryptPassword($password));
         $me->addStatusMessage(_('Password changed'), 'success');
     }
 }

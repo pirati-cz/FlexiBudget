@@ -21,23 +21,19 @@ $user = new User();
 
 if (Ui\WebPage::isPosted()) {
     $user->takeForm($_POST);
-    $login = (string) $user->getDataValue('login');
-    $email = (string) $user->getDataValue('email');
     $password = (string) ($_POST['password'] ?? '');
+    $problem = $user->validateProfile();
 
-    if (!User::isValidLogin($login) || !filter_var($email, \FILTER_VALIDATE_EMAIL)) {
-        $user->addStatusMessage(_('A valid login and e-mail are required'), 'warning');
+    if ($problem !== null) {
+        $user->addStatusMessage($problem, 'warning');
     } elseif (\strlen($password) < 8) {
         $user->addStatusMessage(_('Password must have at least 8 characters'), 'warning');
     } elseif ($password !== (string) ($_POST['confirmation'] ?? '')) {
         $user->addStatusMessage(_('Passwords do not match'), 'warning');
-    } elseif ($user->getColumnsFromSQL(['id'], ['login' => $login]) || $user->getColumnsFromSQL(['id'], ['email' => $email])) {
-        $user->addStatusMessage(_('This login or e-mail is already taken'), 'warning');
     } else {
-        // The very first account administers the application.
-        $first = empty($user->getColumnsFromSQL(['id']));
+        // Administrators are appointed only by flexibudget-admin.
         $user->setDataValue('password', User::encryptPassword($password));
-        $user->setDataValue('settings', json_encode($first ? ['admin' => true] : (object) []));
+        $user->setDataValue('settings', '{}');
         $user->setDataValue('enabled', 1);
 
         if ($user->insertToSQL($user->getData())) {

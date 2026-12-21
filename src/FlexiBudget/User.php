@@ -24,6 +24,21 @@ class User extends \Ease\User
         loadFromSQL as private ormLoadFromSQL;
     }
     public const DEFAULT_ICON = 'images/users_150.png';
+
+    /**
+     * Seconds a password reset link stays valid.
+     */
+    public const RESET_LIFETIME = 3600;
+
+    /**
+     * Seconds before another reset link may be requested for one account.
+     */
+    public const RESET_INTERVAL = 300;
+
+    /**
+     * Digest of the password hash the session was signed in with.
+     */
+    public string $fingerprint = '';
     public string $myTable = 'user';
     public ?string $createColumn = 'DatCreate';
     public ?string $lastModifiedColumn = 'DatSave';
@@ -60,13 +75,122 @@ class User extends \Ease\User
      */
     public function __sleep(): array
     {
-        return ['userID', 'userLogin', 'logged', 'settings', 'data', 'columns'];
+        return ['userID', 'userLogin', 'logged', 'settings', 'data', 'columns', 'fingerprint'];
     }
 
     public function __wakeup(): void
     {
         $this->nameColumn = 'login';
         $this->setUp();
+    }
+
+    public function loginSuccess()
+    {
+        $this->fingerprint = $this->passwordFingerprint();
+
+        return parent::loginSuccess();
+    }
+
+    /**
+     * Read the signed in account again, so changes apply to open sessions.
+     *
+     * @return bool false when the session must not be trusted any more
+     */
+    public function refresh(): bool
+    {
+        $rows = $this->getColumnsFromSQL(['*'], ['id' => $this->getUserID()]);
+        $row = $rows ? reset($rows) : null;
+
+        if (!$row || !$row['enabled']) {
+            return false;
+        }
+
+        $this->dataReset();
+        $this->takeData($row);
+
+        if (!hash_equals($this->passwordFingerprint(), $this->fingerprint)) {
+            return false;
+        }
+
+        $this->setUserLogin((string) $row['login']);
+        $this->loadSettings();
+
+        return true;
+    }
+
+    /**
+     * Start a password reset for the loaded account.
+     *
+     * @return null|string token to be mailed, null when one was issued recently
+     */
+    public function issueResetToken(): ?string
+    {
+        $expires = (int) $this->getDataValue('reset_expires');
+
+        if (!$this->getId() || $expires > time() + self::RESET_LIFETIME - self::RESET_INTERVAL) {
+            return null;
+        }
+
+        $token = bin2hex(random_bytes(32));
+        $this->updateToSQL(['id' => $this->getId(), 'reset_token' => hash('sha256', $token), 'reset_expires' => time() + self::RESET_LIFETIME]);
+
+        return $token;
+    }
+
+    /**
+     * Account a still valid reset token belongs to.
+     */
+    public static function findByResetToken(string $token): ?self
+    {
+        if ($token === '') {
+            return null;
+        }
+
+        $user = new self();
+        $user->loadFromSQL(['reset_token' => hash('sha256', $token)]);
+
+        return $user->getId() && $user->getDataValue('enabled') && (int) $user->getDataValue('reset_expires') > time() ? $user : null;
+    }
+
+    /**
+     * Set the new password and burn the reset token.
+     */
+    public function resetPassword(string $password): bool
+    {
+        return $this->passwordChange($password) && $this->updateToSQL(['id' => $this->getId(), 'reset_token' => null, 'reset_expires' => null]);
+    }
+
+    /**
+     * Check login and e-mail of the loaded data.
+     *
+     * @return null|string problem description
+     */
+    public function validateProfile(): ?string
+    {
+        $login = (string) $this->getDataValue('login');
+        $email = (string) $this->getDataValue('email');
+
+        if (!self::isValidLogin($login) || !filter_var($email, \FILTER_VALIDATE_EMAIL)) {
+            return _('A valid login and e-mail are required');
+        }
+
+        foreach (['login' => $login, 'email' => $email] as $column => $value) {
+            foreach ($this->getColumnsFromSQL(['id'], [$column => $value]) as $row) {
+                if ((int) $row['id'] !== (int) $this->getMyKey()) {
+                    return _('This login or e-mail is already taken');
+                }
+            }
+        }
+
+        return null;
+    }
+
+    public function setAdmin(bool $admin): bool
+    {
+        $this->loadSettings();
+        $this->settings['admin'] = $admin;
+
+        return (bool) $this->updateToSQL(['id' => $this->getId(), 'settings' => json_encode($this->settings)]);
     }
 
     /**
@@ -143,7 +267,17 @@ class User extends \Ease\User
 
     public function passwordChange($newPassword)
     {
-        return (bool) $this->updateToSQL(['id' => (int) $this->getMyKey(), 'password' => self::encryptPassword($newPassword)]);
+        $hash = self::encryptPassword($newPassword);
+
+        if (!$this->updateToSQL(['id' => (int) $this->getMyKey(), 'password' => $hash])) {
+            return false;
+        }
+
+        $this->setDataValue('password', $hash);
+        // The session which changed the password stays signed in.
+        $this->fingerprint = $this->passwordFingerprint();
+
+        return true;
     }
 
     /**
@@ -221,5 +355,10 @@ class User extends \Ease\User
             'user.php?id='.$user->getId(),
             new \Ease\Html\ImgTag(htmlspecialchars($user->getIcon()), $name, array_merge(['class' => 'list-icon', 'title' => $name], $properties)),
         );
+    }
+
+    private function passwordFingerprint(): string
+    {
+        return hash('sha256', (string) $this->getDataValue($this->passwordColumn));
     }
 }

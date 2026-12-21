@@ -46,6 +46,11 @@ if ($operation !== 'get_node' && ($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') 
     respond(['error' => 'POST required'], 405);
 }
 
+// The tree is shared by all budgets.
+if ($operation !== 'get_node' && !($user instanceof User && $user->isAdmin())) {
+    respond(['error' => 'Forbidden'], 403);
+}
+
 try {
     switch ($operation) {
         case 'get_node':

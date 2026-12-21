@@ -432,3 +432,25 @@ msgstr "Účet byl uložen"
 #: src/vote.php:28
 msgid "Your vote was saved"
 msgstr "Váš hlas byl uložen"
+
+msgid "You are not allowed to change this record"
+msgstr "Tento záznam nemáte oprávnění měnit"
+
+msgid "Password recovery is not configured, ask the administrator"
+msgstr "Obnova hesla není nastavená, obraťte se na správce"
+
+msgid "Send reset link"
+msgstr "Poslat odkaz pro obnovení"
+
+msgid "If the address is registered, a reset link was sent to it"
+msgstr "Pokud je adresa registrovaná, poslali jsme na ni odkaz pro obnovení hesla"
+
+msgid "Current password (only to change the e-mail)"
+msgstr "Současné heslo (jen pro změnu e-mailu)"
+
+msgid "The reset link is invalid or has expired"
+msgstr "Odkaz pro obnovení je neplatný nebo mu vypršela platnost"
+
+#, php-format
+msgid "Login: %s\nSet a new password within an hour:\n%s"
+msgstr "Přihlašovací jméno: %s\nNové heslo si nastavte do hodiny:\n%s"

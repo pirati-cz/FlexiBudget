@@ -49,6 +49,13 @@ putenv('LANGUAGE='.(\Ease\Locale::$localeUsed ?? 'en_US'));
 
 \Ease\Shared::user(null, '\FlexiBudget\User');
 
+// Disabled, removed or re-passworded accounts lose their sessions at once.
+$currentUser = \Ease\Shared::user();
+
+if ($currentUser instanceof User && $currentUser->isLogged() && !$currentUser->refresh()) {
+    \Ease\Shared::user(new User());
+}
+
 /**
  * @global Ui\WebPage $oPage
  */

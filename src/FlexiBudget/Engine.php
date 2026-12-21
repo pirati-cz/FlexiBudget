@@ -36,6 +36,13 @@ class Engine extends \Ease\SQL\Engine
      */
     public array $columns = [];
 
+    /**
+     * Columns only an administrator may change.
+     *
+     * @var array<int, string>
+     */
+    public array $adminColumns = [];
+
     public function __construct($identifier = null, $options = [])
     {
         parent::__construct(null, $options);
@@ -50,6 +57,30 @@ class Engine extends \Ease\SQL\Engine
     }
 
     /**
+     * New records may be created by anyone, existing ones are changed by
+     * their creator, their goodman or an administrator.
+     */
+    public function canEdit(User $user): bool
+    {
+        if (!$this->getId()) {
+            return (bool) $user->getId();
+        }
+
+        return $user->isAdmin() || ($user->getId() && \in_array($user->getId(), [(int) $this->getDataValue('Creator'), (int) $this->getDataValue('Goodman')], true));
+    }
+
+    public function isEditableColumn(string $name): bool
+    {
+        if (!\in_array($name, $this->adminColumns, true)) {
+            return true;
+        }
+
+        $user = \Ease\Shared::user();
+
+        return $user instanceof User && $user->isAdmin();
+    }
+
+    /**
      * Accept only editable columns from a submitted form.
      *
      * @param array<string, mixed> $form
@@ -57,7 +88,7 @@ class Engine extends \Ease\SQL\Engine
     public function takeForm(array $form): void
     {
         foreach ($this->columns as $name => $column) {
-            if (!\array_key_exists($name, $form) || \is_array($form[$name])) {
+            if (!\array_key_exists($name, $form) || \is_array($form[$name]) || !$this->isEditableColumn($name)) {
                 continue;
             }
 

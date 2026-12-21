@@ -5,8 +5,10 @@ Install the application together with one database backend:
 
     apt install flexibudget flexibudget-sqlite    # or flexibudget-mysql
 
-The web interface is at http://localhost/flexibudget/ . The first account
-registered there becomes the administrator, so register it right after the
-installation.
+The web interface is at http://localhost/flexibudget/ . Anyone can register
+there. Appoint an administrator from the command line:
 
-Configuration is in /etc/flexibudget/.env (AbraFlexi connection, mail sender).
+    flexibudget-admin <login>
+
+Configuration is in /etc/flexibudget/.env (AbraFlexi connection, mail sender,
+APP_URL used in password reset links).

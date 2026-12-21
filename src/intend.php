@@ -19,8 +19,12 @@ require_once __DIR__.'/init.php';
 
 $oPage->onlyForLogged();
 $intend = new Intend(Ui\WebPage::getRequestValue('id', 'int') ?: null);
+$editable = $intend->canEdit(\Ease\Shared::user());
 
-if (Ui\WebPage::isPosted()) {
+if (Ui\WebPage::isPosted() && !$editable) {
+    http_response_code(403);
+    $intend->addStatusMessage(_('You are not allowed to change this record'), 'warning');
+} elseif (Ui\WebPage::isPosted()) {
     if (isset($_POST['delete'])) {
         if ($intend->delete()) {
             $oPage->redirect('intends.php');
@@ -45,7 +49,11 @@ if ($intend->getId()) {
     $tabs = new \Ease\TWB5\Tabs();
     $tabs->addTab(_('Intend'), new Ui\SubjectShow($intend), true);
     $tabs->addTab(_('Votes'), new Ui\VotingShow($intend));
-    $tabs->addTab(_('Edit'), [new Ui\RecordForm($intend), new Ui\DeleteButton($intend->getId())]);
+
+    if ($editable) {
+        $tabs->addTab(_('Edit'), [new Ui\RecordForm($intend), new Ui\DeleteButton($intend->getId())]);
+    }
+
     $oPage->container->addItem($tabs);
 } else {
     $oPage->container->addItem(new \Ease\Html\H2Tag($title));

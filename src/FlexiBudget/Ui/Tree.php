@@ -31,6 +31,10 @@ class Tree extends \Ease\Html\DivTag
         $page->includeJavaScript('js/jstree.min.js');
         $page->includeCss('css/tree/default/style.css');
         $selector = '#'.$this->getTagID();
+        $user = \Ease\Shared::user();
+        $admin = $user instanceof \FlexiBudget\User && $user->isAdmin();
+        $editable = $admin ? 'true' : 'false';
+        $plugins = json_encode($admin ? ['state', 'dnd', 'contextmenu', 'wholerow'] : ['state', 'wholerow']);
         $page->addJavaScript(<<<JS
             const send = function (operation, data) {
                 return $.post('treedatasource.php?operation=' + operation, data);
@@ -39,11 +43,11 @@ class Tree extends \Ease\Html\DivTag
                 .jstree({
                     core: {
                         data: {url: 'treedatasource.php?operation=get_node', data: function (node) { return {id: node.id}; }},
-                        check_callback: true,
+                        check_callback: {$editable},
                         force_text: true,
                         themes: {responsive: false}
                     },
-                    plugins: ['state', 'dnd', 'contextmenu', 'wholerow']
+                    plugins: {$plugins}
                 })
                 .on('activate_node.jstree', function (e, data) {
                     const href = data.node.a_attr.href;

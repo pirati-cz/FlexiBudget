@@ -27,8 +27,17 @@ Instalace z balíčků pro Debian/Ubuntu
 
 Aplikace běží na `http://localhost/flexibudget/`.
 
-**První zaregistrovaný účet se stane správcem**, zaregistrujte ho proto hned po instalaci.
 Registrace je otevřená: účet si může vytvořit kdokoli, kdo se na aplikaci dostane.
+Registrací nevzniká správce, jmenujte ho z příkazové řádky:
+
+    sudo flexibudget-admin <login>          # přidělit práva
+    sudo flexibudget-admin <login> revoke   # odebrat práva
+
+Rozpočet a záměr smí upravit jeho autor, hospodář nebo správce. Datum schválení
+a strom rozpočtů mění jen správce.
+
+Do `/etc/flexibudget/.env` doplňte veřejnou adresu aplikace
+(`APP_URL=https://example.org/flexibudget`), bez ní nefunguje obnova hesla.
 
 Konfigurace
 -----------
@@ -41,7 +50,7 @@ Aktualizace ze starší verze
 ---------------------------
 
 Přihlášení přes OpenID bylo nahrazeno hesly. Stávající uživatelé si heslo nastaví
-přes „Zapomenuté heslo“ (vyžaduje funkční odesílání pošty).
+přes „Zapomenuté heslo“ (vyžaduje `APP_URL` a funkční odesílání pošty).
 
 Vývoj
 -----

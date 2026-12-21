@@ -1,0 +1,13 @@
+.TH FLEXIBUDGET\-ADMIN 1 "December 2026" "FlexiBudget" "User Commands"
+.SH NAME
+flexibudget\-admin \- appoint or dismiss a FlexiBudget administrator
+.SH SYNOPSIS
+.B flexibudget\-admin
+.I login
+.RB [ grant | revoke ]
+.SH DESCRIPTION
+Gives the administrator role to an existing account, or takes it away with
+.BR revoke .
+The database is read from
+.IR /etc/flexibudget/.env ,
+so run it as a user who can read that file.

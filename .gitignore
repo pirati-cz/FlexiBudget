@@ -19,3 +19,7 @@ debian/debhelper-build-stamp
 debian/tmp/
 debian/*.substvars
 debian/*.log
+debian/files
+debian/*.debhelper
+debian/flexibudget-sqlite/
+debian/flexibudget-mysql/

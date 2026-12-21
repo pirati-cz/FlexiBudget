@@ -25,6 +25,10 @@ class RecordForm extends \Ease\TWB5\Form
         parent::__construct($formProperties + ['method' => 'post']);
 
         foreach ($record->columns as $name => $column) {
+            if ($record instanceof \FlexiBudget\Engine && !$record->isEditableColumn($name)) {
+                continue;
+            }
+
             $value = (string) $record->getDataValue($name);
             $escaped = htmlspecialchars($value);
 

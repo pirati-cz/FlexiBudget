@@ -23,6 +23,7 @@ class Budget extends Engine
     public string $keyword = 'budget';
     public string $myTable = 'Budget';
     public ?string $createColumn = 'Created';
+    public array $adminColumns = ['approval_at'];
 
     public function __construct($identifier = null, $options = [])
     {

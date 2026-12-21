@@ -1,0 +1,43 @@
+#!/usr/bin/env php
+<?php
+
+declare(strict_types=1);
+
+/**
+ * This file is part of the FlexiBudget package
+ *
+ * https://github.com/pirati-cz/FlexiBudget
+ *
+ * (c) Vítězslav Dvořák <http://vitexsoftware.com>
+ *
+ * For the full copyright and license information, please view the LICENSE
+ * file that was distributed with this source code.
+ */
+
+namespace FlexiBudget;
+
+$development = file_exists(__DIR__.'/../vendor/autoload.php');
+
+require_once $development ? __DIR__.'/../vendor/autoload.php' : '/usr/share/php/flexibudget/autoload.php';
+
+[, $login, $action] = ($_SERVER['argv'] ?? []) + [1 => null, 2 => 'grant'];
+
+if ($login === null || !\in_array($action, ['grant', 'revoke'], true)) {
+    fwrite(\STDERR, "Usage: flexibudget-admin <login> [grant|revoke]\n");
+
+    exit(1);
+}
+
+\Ease\Shared::init(['DB_CONNECTION', 'DB_DATABASE'], $development ? __DIR__.'/../.env' : '/etc/flexibudget/.env');
+\defined('EASE_LOGGER') || \define('EASE_LOGGER', 'syslog');
+
+$user = new User();
+$user->loadFromSQL(['login' => $login]);
+
+if (!$user->getId() || !$user->setAdmin($action === 'grant')) {
+    fwrite(\STDERR, "No such account: {$login}\n");
+
+    exit(1);
+}
+
+echo $login, $action === 'grant' ? " is now an administrator\n" : " is no longer an administrator\n";
