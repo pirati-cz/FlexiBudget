@@ -421,8 +421,8 @@ distributions.each { distro ->
                                 find "$WORKSPACE/$LB_STAGE" -mindepth 1 -delete 2>/dev/null || true
                                 # The container wrote $LB_OUT: a symlink there would
                                 # make the controller archive some other file.
-                                if [ -n "$(find "$LB_OUT" -mindepth 1 ! -type f)" ]; then
-                                    echo "Refusing to stage: $LB_OUT holds something that is not a regular file" >&2
+                                if [ -L "$LB_OUT" ] || [ ! -d "$LB_OUT" ] || [ -n "$(find "$LB_OUT" -mindepth 1 ! -type f)" ]; then
+                                    echo "Refusing to stage: $LB_OUT is not a plain directory of regular files" >&2
                                     exit 1
                                 fi
                                 cp -a "$LB_OUT"/. "$WORKSPACE/$LB_STAGE"/
