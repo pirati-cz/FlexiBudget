@@ -147,10 +147,11 @@ def localBuildTree(String root, String gitUrl, String gitCommit, String buildId,
             fi
             mkdir -p "$LB_OUT" "$(dirname "$LB_TREE")"
             lock="$LB_ROOT/locks/$(basename "$LB_MIRROR").lock"
-            # Local clone hardlinks objects into $LB_TREE (mounted into Docker).
+            # $LB_TREE is mounted into Docker: --no-hardlinks keeps the container
+            # away from the inodes of the persistent mirror.
             # --shared only writes alternates to the bare mirror, which is NOT
             # mounted into the build container and breaks git inside it.
-            flock "$lock" git clone --no-checkout "$LB_MIRROR" "$LB_TREE"
+            flock "$lock" git clone --no-hardlinks --no-checkout "$LB_MIRROR" "$LB_TREE"
             git -C "$LB_TREE" checkout --detach -f "$LB_SHA"
         '''
     }
@@ -418,12 +419,19 @@ distributions.each { distro ->
                                 : "${WORKSPACE:?WORKSPACE unset}"
                                 mkdir -p "$WORKSPACE/$LB_STAGE"
                                 find "$WORKSPACE/$LB_STAGE" -mindepth 1 -delete 2>/dev/null || true
+                                # The container wrote $LB_OUT: a symlink there would
+                                # make the controller archive some other file.
+                                if [ -n "$(find "$LB_OUT" -mindepth 1 ! -type f)" ]; then
+                                    echo "Refusing to stage: $LB_OUT holds something that is not a regular file" >&2
+                                    exit 1
+                                fi
                                 cp -a "$LB_OUT"/. "$WORKSPACE/$LB_STAGE"/
                             '''
                         }
                         artifacts.each { deb_file ->
                             println "Archiving artifact: " + deb_file
-                            archiveArtifacts artifacts: stageDir + '/' + deb_file
+                            if (!(deb_file ==~ /^[A-Za-z0-9][A-Za-z0-9+.~_-]*\.(deb|ddeb|buildinfo|changes)$/)) { error("Invalid artifact name: ${deb_file}") }
+                            archiveArtifacts artifacts: stageDir + '/' + deb_file, followSymlinks: false
                         }
                         // NFS-safe cleanup of the staging directory: plain
                         // find/delete as the jenkins uid, because root_squash on
