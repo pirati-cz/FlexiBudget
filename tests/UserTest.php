@@ -66,7 +66,19 @@ final class UserTest extends TestCase
         self::assertNotNull($token);
         self::assertNull((new User($user->getId()))->issueResetToken());
         self::assertNull(User::findByResetToken('wrong'));
-        self::assertTrue(User::findByResetToken($token)->resetPassword('brand-new-password'));
+        self::assertTrue(User::findByResetToken($token)->passwordChange('brand-new-password'));
+        self::assertNull(User::findByResetToken($token));
+    }
+
+    public function testPasswordChangeAndRevocationVoidResetLink(): void
+    {
+        $user = self::account('voided');
+        $token = $user->issueResetToken();
+        $user->passwordChange('changed-meanwhile');
+        self::assertNull(User::findByResetToken($token));
+
+        $token = (new User($user->getId()))->issueResetToken();
+        $user->revokeResetToken();
         self::assertNull(User::findByResetToken($token));
     }
 
@@ -99,6 +111,10 @@ final class UserTest extends TestCase
 
         self::assertTrue($budget->canEdit($creator));
         self::assertFalse($budget->canEdit($stranger));
+        self::assertTrue($budget->canEdit(new User($admin->getId())));
+
+        $budget->takeData(['approval_at' => '2027-01-01']);
+        self::assertFalse($budget->canEdit($creator));
         self::assertTrue($budget->canEdit(new User($admin->getId())));
     }
 

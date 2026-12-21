@@ -37,7 +37,7 @@ if (Ui\WebPage::isPosted()) {
         $user->addStatusMessage(_('Password must have at least 8 characters'), 'warning');
     } elseif ($password !== (string) ($_POST['confirmation'] ?? '')) {
         $user->addStatusMessage(_('Passwords do not match'), 'warning');
-    } elseif ($user->resetPassword($password)) {
+    } elseif ($user->passwordChange($password)) {
         $user->addStatusMessage(_('Password changed'), 'success');
         $oPage->redirect('login.php');
 

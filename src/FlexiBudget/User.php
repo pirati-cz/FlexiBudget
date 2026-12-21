@@ -153,11 +153,11 @@ class User extends \Ease\User
     }
 
     /**
-     * Set the new password and burn the reset token.
+     * Forget a reset link, for example when the address it went to changes.
      */
-    public function resetPassword(string $password): bool
+    public function revokeResetToken(): void
     {
-        return $this->passwordChange($password) && $this->updateToSQL(['id' => $this->getId(), 'reset_token' => null, 'reset_expires' => null]);
+        $this->updateToSQL(['id' => $this->getId(), 'reset_token' => null, 'reset_expires' => null]);
     }
 
     /**
@@ -269,7 +269,8 @@ class User extends \Ease\User
     {
         $hash = self::encryptPassword($newPassword);
 
-        if (!$this->updateToSQL(['id' => (int) $this->getMyKey(), 'password' => $hash])) {
+        // A new password also voids any reset link still waiting in a mailbox.
+        if (!$this->updateToSQL(['id' => (int) $this->getMyKey(), 'password' => $hash, 'reset_token' => null, 'reset_expires' => null])) {
             return false;
         }
 

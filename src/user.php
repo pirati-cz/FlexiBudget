@@ -54,6 +54,11 @@ if (Ui\WebPage::isPosted() && $editable) {
         } else {
             try {
                 $user->saveToSQL(array_intersect_key($user->getData(), $user->columns + ['id' => true]));
+
+                if ($user->getDataValue('email') !== $oldEmail) {
+                    $user->revokeResetToken();
+                }
+
                 $me->addStatusMessage(_('Account saved'), 'success');
 
                 if ($user->getId() === (int) $me->getUserID()) {

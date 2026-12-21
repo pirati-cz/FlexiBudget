@@ -34,7 +34,7 @@ Registrací nevzniká správce, jmenujte ho z příkazové řádky:
     sudo flexibudget-admin <login> revoke   # odebrat práva
 
 Rozpočet a záměr smí upravit jeho autor, hospodář nebo správce. Datum schválení
-a strom rozpočtů mění jen správce.
+a strom rozpočtů mění jen správce. Schválený záznam už upraví jen správce.
 
 Do `/etc/flexibudget/.env` doplňte veřejnou adresu aplikace
 (`APP_URL=https://example.org/flexibudget`), bez ní nefunguje obnova hesla.

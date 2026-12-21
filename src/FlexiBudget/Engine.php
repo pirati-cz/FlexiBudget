@@ -58,7 +58,8 @@ class Engine extends \Ease\SQL\Engine
 
     /**
      * New records may be created by anyone, existing ones are changed by
-     * their creator, their goodman or an administrator.
+     * their creator, their goodman or an administrator. Once approved, only
+     * an administrator may touch them.
      */
     public function canEdit(User $user): bool
     {
@@ -66,7 +67,15 @@ class Engine extends \Ease\SQL\Engine
             return (bool) $user->getId();
         }
 
-        return $user->isAdmin() || ($user->getId() && \in_array($user->getId(), [(int) $this->getDataValue('Creator'), (int) $this->getDataValue('Goodman')], true));
+        if ($user->isAdmin()) {
+            return true;
+        }
+
+        if ($this->adminColumns && $this->getDataValue('approval_at')) {
+            return false;
+        }
+
+        return $user->getId() && \in_array($user->getId(), [(int) $this->getDataValue('Creator'), (int) $this->getDataValue('Goodman')], true);
     }
 
     public function isEditableColumn(string $name): bool
